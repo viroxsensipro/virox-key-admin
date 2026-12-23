@@ -102,7 +102,7 @@ td{color:#E2EBFA}
 .earning-details div{font-size:13px;color:var(--muted)}
 .earning-details strong{display:block;color:white;margin-top:6px}
 
-/* PREMIUM ADMIN LOGIN */
+/* ADMIN LOGIN */
 #login{
  max-width:440px;margin:65px auto 35px;
  padding:32px 27px;
@@ -212,9 +212,7 @@ td{color:#E2EBFA}
 
 <main>
 
-<!-- ADMIN LOGIN -->
 <section class="card" id="login">
-
  <div class="login-logo">V</div>
 
  <div class="login-heading">
@@ -229,7 +227,7 @@ td{color:#E2EBFA}
 
  <div class="login-field">
   <label>BACKEND SERVER</label>
-  <div class="server-lock" aria-label="Locked backend server">
+  <div class="server-lock">
    <span>🔒</span>
    <strong>VIROX KEY</strong>
    <span class="server-status">SECURE</span>
@@ -266,83 +264,54 @@ td{color:#E2EBFA}
  </div>
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="dashboard">
 
 <h2>Admin Dashboard</h2>
 <div class="sub">Secure Key Management System</div>
 
 <div class="grid">
- <div class="stat">
-  <small>TOTAL KEYS</small>
-  <strong class="blue" id="total">0</strong>
- </div>
- <div class="stat">
-  <small>ACTIVE KEYS</small>
-  <strong class="green" id="active">0</strong>
- </div>
- <div class="stat">
-  <small>USED KEYS</small>
-  <strong class="blue" id="used">0</strong>
- </div>
- <div class="stat">
-  <small>EXPIRED / BLOCKED</small>
-  <strong class="red" id="expired">0</strong>
- </div>
+ <div class="stat"><small>TOTAL KEYS</small><strong class="blue" id="total">0</strong></div>
+ <div class="stat"><small>ACTIVE KEYS</small><strong class="green" id="active">0</strong></div>
+ <div class="stat"><small>USED KEYS</small><strong class="blue" id="used">0</strong></div>
+ <div class="stat"><small>EXPIRED / BLOCKED</small><strong class="red" id="expired">0</strong></div>
 </div>
 
-<!-- EARNINGS -->
 <div class="earnings">
  <div class="earnings-label">TOTAL VIROX EARNINGS</div>
  <div class="earnings-amount" id="earnings">$0.00</div>
-
  <div class="earning-details">
   <div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div>
   <div>EARNING PER KEY<strong>$0.01</strong></div>
   <div>100 USED KEYS<strong>$1.00</strong></div>
  </div>
-
- <div class="message">
-  Earnings are calculated from unique successfully used keys.
- </div>
+ <div class="message">Earnings are calculated from unique successfully used keys.</div>
 </div>
 
-<!-- GENERATE KEY -->
 <div class="card">
  <h3>Generate New Key</h3>
  <div class="sub">Create an access key from your backend</div>
-
  <div class="actions">
   <button onclick="generateKey()">+ GENERATE NEW KEY</button>
   <button class="secondary" onclick="loadKeys()">REFRESH DATA</button>
  </div>
-
  <div id="generated">
   <div class="sub">GENERATED ACCESS KEY</div>
   <strong id="newKey"></strong><br>
   <button class="secondary" onclick="copyKey()">COPY KEY</button>
  </div>
-
  <div class="message" id="generateMsg"></div>
 </div>
 
-<!-- KEY MANAGEMENT -->
 <div class="card">
  <h3>Key Management</h3>
  <div class="sub">View and manage generated access keys</div>
-
- <input id="search" placeholder="Search key or device ID..."
-  oninput="renderKeys()">
-
+ <input id="search" placeholder="Search key or device ID..." oninput="renderKeys()">
  <div class="table-wrap">
   <table>
    <thead>
     <tr>
-     <th>ACCESS KEY</th>
-     <th>STATUS</th>
-     <th>DEVICE ID</th>
-     <th>EXPIRY</th>
-     <th>ACTION</th>
+     <th>ACCESS KEY</th><th>STATUS</th><th>DEVICE ID</th>
+     <th>EXPIRY</th><th>ACTION</th>
     </tr>
    </thead>
    <tbody id="keyRows">
@@ -350,7 +319,6 @@ td{color:#E2EBFA}
    </tbody>
   </table>
  </div>
-
  <div class="message" id="tableMsg"></div>
 </div>
 
@@ -364,30 +332,37 @@ td{color:#E2EBFA}
 </main>
 
 <script>
-/* FIXED BACKEND URL */
 const BASE="https://virox-key-backend.ayashsirimusic09.workers.dev";
+const SESSION_KEY="virox_admin_session";
+const EARNING_PER_KEY=0.01;
 
 let TOKEN="";
 let keys=[];
-const EARNING_PER_KEY=0.01;
 
 function togglePassword(){
  const input=document.getElementById("token");
  const btn=document.querySelector(".show-password");
-
- if(input.type==="password"){
-  input.type="text";
-  btn.textContent="HIDE";
- }else{
-  input.type="password";
-  btn.textContent="SHOW";
- }
+ input.type=input.type==="password"?"text":"password";
+ btn.textContent=input.type==="password"?"SHOW":"HIDE";
 }
 
 function setStatus(text,color){
  const el=document.getElementById("status");
  el.textContent="● "+text;
  el.style.color=color;
+}
+
+function showDashboard(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ setStatus("CONNECTED","#22C58B");
+}
+
+function showLogin(message){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ if(message)document.getElementById("loginMsg").textContent=message;
+ setStatus("DISCONNECTED","#F4B942");
 }
 
 async function request(path,method="GET",body){
@@ -411,13 +386,14 @@ async function request(path,method="GET",body){
 
 async function connect(){
  const btn=document.getElementById("connectBtn");
- TOKEN=document.getElementById("token").value.trim();
+ const entered=document.getElementById("token").value.trim();
 
- if(!TOKEN){
+ if(!entered){
   document.getElementById("loginMsg").textContent="Enter Admin Token.";
   return;
  }
 
+ TOKEN=entered;
  btn.disabled=true;
  btn.textContent="CONNECTING...";
  document.getElementById("loginMsg").textContent="Authenticating securely...";
@@ -425,13 +401,15 @@ async function connect(){
  try{
   await request("/api/admin/keys");
 
-  document.getElementById("login").style.display="none";
-  document.getElementById("dashboard").style.display="block";
+  // Save token for page refresh restoration
+  sessionStorage.setItem(SESSION_KEY,TOKEN);
 
-  setStatus("CONNECTED","#22C58B");
+  showDashboard();
   await loadKeys();
 
  }catch(e){
+  TOKEN="";
+  sessionStorage.removeItem(SESSION_KEY);
   document.getElementById("loginMsg").textContent="Connection failed: "+e.message;
   setStatus("CONNECTION FAILED","#FF5368");
  }finally{
@@ -459,9 +437,7 @@ async function loadKeys(){
   const data=await request("/api/admin/keys");
   keys=Array.isArray(data)?data:(data.keys||data.data||[]);
 
-  if(!Array.isArray(keys)){
-   throw new Error("Unexpected keys response.");
-  }
+  if(!Array.isArray(keys))throw new Error("Unexpected keys response.");
 
   updateStats();
   renderKeys();
@@ -469,23 +445,25 @@ async function loadKeys(){
 
  }catch(e){
   msg.textContent="Could not load keys: "+e.message;
+
+  // Keep dashboard visible for temporary network errors.
+  // Only clear session if backend explicitly rejects authentication.
+  if(/401|403|unauthorized|invalid token/i.test(e.message)){
+   logout("Session expired. Please login again.");
+  }
  }
 }
 
 function updateStats(){
  const counts={active:0,used:0,expired:0,blocked:0};
-
  keys.forEach(k=>counts[getStatus(k)]++);
-
- const totalUsed=counts.used;
- const totalEarnings=totalUsed*EARNING_PER_KEY;
 
  document.getElementById("total").textContent=keys.length;
  document.getElementById("active").textContent=counts.active;
- document.getElementById("used").textContent=totalUsed;
+ document.getElementById("used").textContent=counts.used;
  document.getElementById("expired").textContent=counts.expired+counts.blocked;
- document.getElementById("earningUsed").textContent=totalUsed;
- document.getElementById("earnings").textContent="$"+totalEarnings.toFixed(2);
+ document.getElementById("earningUsed").textContent=counts.used;
+ document.getElementById("earnings").textContent="$"+(counts.used*EARNING_PER_KEY).toFixed(2);
 }
 
 function renderKeys(){
@@ -507,7 +485,6 @@ function renderKeys(){
   const status=getStatus(k);
   const expiry=k.expires_at?
    new Date(Number(k.expires_at)*1000).toLocaleString():"—";
-
   const key=String(k.key||"");
   const device=String(k.device_id||"—");
 
@@ -525,11 +502,7 @@ function renderKeys(){
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -540,13 +513,11 @@ async function generateKey(){
  try{
   const data=await request("/api/admin/generate","POST",{});
   const key=data.key||data.data?.key;
-
   if(!key)throw new Error("Backend did not return a key.");
 
   document.getElementById("newKey").textContent=key;
   document.getElementById("generated").style.display="block";
   msg.textContent="Key generated successfully.";
-
   await loadKeys();
 
  }catch(e){
@@ -556,14 +527,12 @@ async function generateKey(){
 
 async function blockKey(encoded){
  const key=decodeURIComponent(encoded);
-
  if(!confirm("Block this key?"))return;
 
  try{
   await request("/api/admin/block","POST",{key});
   alert("Block request completed.");
   await loadKeys();
-
  }catch(e){
   alert("Block failed: "+e.message);
  }
@@ -571,7 +540,6 @@ async function blockKey(encoded){
 
 async function copyKey(){
  const key=document.getElementById("newKey").textContent;
-
  try{
   await navigator.clipboard.writeText(key);
   alert("Key copied.");
@@ -580,18 +548,51 @@ async function copyKey(){
  }
 }
 
-function logout(){
+function logout(message){
  TOKEN="";
  keys=[];
+ sessionStorage.removeItem(SESSION_KEY);
 
  document.getElementById("token").value="";
- document.getElementById("dashboard").style.display="none";
- document.getElementById("login").style.display="block";
+ document.getElementById("search").value="";
  document.getElementById("generated").style.display="none";
- document.getElementById("loginMsg").textContent="Enter your admin credentials to continue.";
+ document.getElementById("newKey").textContent="";
+ document.getElementById("keyRows").innerHTML=
+  '<tr><td colspan="5">Connect to load keys.</td></tr>';
 
- setStatus("DISCONNECTED","#F4B942");
+ showLogin(message||"Enter your admin credentials to continue.");
 }
+
+// Restore admin session after browser page refresh
+async function restoreSession(){
+ const savedToken=sessionStorage.getItem(SESSION_KEY);
+
+ if(!savedToken){
+  showLogin();
+  return;
+ }
+
+ TOKEN=savedToken;
+ showDashboard();
+ document.getElementById("tableMsg").textContent="Restoring admin session...";
+
+ try{
+  await request("/api/admin/keys");
+  await loadKeys();
+ }catch(e){
+  // Do not send the user to login for ordinary network/server errors.
+  document.getElementById("tableMsg").textContent=
+   "Session restore failed: "+e.message+
+   ". Check your connection and press REFRESH DATA.";
+
+  if(/401|403|unauthorized|invalid token/i.test(e.message)){
+   logout("Session expired. Please login again.");
+  }
+ }
+
+}
+
+document.addEventListener("DOMContentLoaded",restoreSession);
 </script>
 
 </body>
