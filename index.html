@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080D19">
-<title>VIROX SENSI PRO - Admin</title>
+<title>VIROX ADMIN DASHBOARD</title>
+
 <style>
 :root{
  --bg:#080D19;--panel:#101A2D;--line:#223451;
@@ -14,31 +15,63 @@
  --yellow:#F4B942;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#0B1222;gap:12px;flex-wrap:wrap}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% 35%,#11294b 0%,#080D19 65%);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh
+}
+header{
+ padding:20px 5%;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ background:rgba(11,18,34,.9);gap:12px;flex-wrap:wrap
+}
 .brand{font-size:19px;font-weight:900;letter-spacing:1px}
 .brand span{color:var(--cyan)}
 .status{font-size:12px;color:var(--yellow)}
 main{max-width:1150px;margin:auto;padding:25px 16px}
 h2{font-size:22px;margin:0 0 7px}
 .sub{color:var(--muted);font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-top:18px}
-input{width:100%;padding:14px;margin-top:9px;border-radius:9px;border:1px solid var(--line);background:#091326;color:white;font-size:14px;outline:none}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:19px;margin-top:18px
+}
+input{
+ width:100%;padding:14px;margin-top:9px;border-radius:9px;
+ border:1px solid var(--line);background:#091326;
+ color:white;font-size:14px;outline:none
+}
 input:focus{border-color:var(--blue)}
-button{border:0;border-radius:9px;padding:13px 17px;background:var(--blue);color:white;font-weight:800;cursor:pointer;font-size:13px;margin-top:12px}
+button{
+ border:0;border-radius:9px;padding:13px 17px;
+ background:var(--blue);color:white;font-weight:800;
+ cursor:pointer;font-size:13px;margin-top:12px
+}
 button.secondary{background:#203451}
 button.danger{background:#A92E43}
 button:disabled{opacity:.5;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin-top:18px
+}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:17px;min-width:0
+}
 .stat small{color:var(--muted);font-size:12px}
 .stat strong{display:block;font-size:27px;margin-top:10px}
-.blue{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}
+.blue{color:var(--cyan)}
+.green{color:var(--green)}
+.red{color:var(--red)}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
 .actions button{flex:1}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px;margin-top:12px}
-th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}
+table{
+ width:100%;border-collapse:collapse;min-width:650px;margin-top:12px
+}
+th,td{
+ text-align:left;padding:13px 10px;
+ border-bottom:1px solid var(--line);font-size:12px
+}
 th{color:var(--muted);font-weight:600}
 td{color:#E2EBFA}
 .tag{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
@@ -48,22 +81,128 @@ td{color:#E2EBFA}
 .tag.blocked{background:#4B202B;color:#FF8291}
 .message{font-size:12px;color:var(--muted);margin-top:10px}
 #dashboard{display:none}
-#generated{display:none;background:#091326;border:1px dashed var(--cyan);padding:15px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}
+#generated{
+ display:none;background:#091326;border:1px dashed var(--cyan);
+ padding:15px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere
+}
 #generated strong{color:var(--cyan);font-size:17px}
-.earnings{background:linear-gradient(135deg,#102D36,#101A2D 65%);border:1px solid #236052;border-radius:15px;padding:21px;margin-top:18px}
+.earnings{
+ background:linear-gradient(135deg,#102D36,#101A2D 65%);
+ border:1px solid #236052;border-radius:15px;
+ padding:21px;margin-top:18px
+}
 .earnings-label{color:#A6C9C0;font-size:12px;letter-spacing:1px}
-.earnings-amount{color:var(--green);font-size:35px;font-weight:900;margin:10px 0}
-.earning-details{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.earnings-amount{
+ color:var(--green);font-size:35px;font-weight:900;margin:10px 0
+}
+.earning-details{
+ display:flex;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-top:14px
+}
 .earning-details div{font-size:13px;color:var(--muted)}
 .earning-details strong{display:block;color:white;margin-top:6px}
+
+/* PREMIUM ADMIN LOGIN */
+#login{
+ max-width:440px;margin:65px auto 35px;
+ padding:32px 27px;
+ background:linear-gradient(145deg,rgba(19,35,62,.97),rgba(10,19,36,.98));
+ border:1px solid #29466D;border-radius:20px;
+ box-shadow:0 20px 65px rgba(0,0,0,.45),0 0 35px rgba(40,123,255,.09);
+ position:relative;overflow:hidden
+}
+#login:before{
+ content:"";position:absolute;top:0;left:15%;right:15%;
+ height:2px;
+ background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)
+}
+.login-logo{
+ width:66px;height:66px;margin:0 auto 19px;
+ border-radius:19px;display:flex;align-items:center;
+ justify-content:center;font-size:25px;font-weight:900;
+ color:white;background:linear-gradient(145deg,#287BFF,#1743A0);
+ border:1px solid #58BFFF;
+ box-shadow:0 0 28px rgba(40,123,255,.35)
+}
+.login-heading{text-align:center}
+.login-heading h2{
+ font-size:23px;letter-spacing:1.2px;margin:0 0 9px
+}
+.login-heading h2 span{color:var(--cyan)}
+.login-heading p{
+ color:var(--muted);font-size:12px;line-height:1.6;margin:0
+}
+.secure-label{
+ display:flex;align-items:center;justify-content:center;
+ gap:7px;margin:23px 0 20px;color:#70D8B7;
+ font-size:10px;font-weight:bold;letter-spacing:1.5px
+}
+.secure-dot{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 10px var(--green)
+}
+.login-field{margin-top:16px}
+.login-field label{
+ font-size:11px;color:#B9C9E2;font-weight:bold;letter-spacing:.7px
+}
+.login-field input{
+ background:#081326;border:1px solid #2A4265;
+ height:49px;padding:0 14px;margin-top:9px;
+ border-radius:10px;font-size:13px
+}
+.login-field input:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(70,200,255,.08)
+}
+.server-lock{
+ display:flex;align-items:center;gap:12px;
+ width:100%;height:49px;margin-top:9px;padding:0 14px;
+ border:1px solid #2A4265;border-radius:10px;
+ background:#081326;color:var(--cyan);
+ cursor:default;user-select:none
+}
+.server-lock strong{font-size:13px;letter-spacing:1px}
+.server-status{
+ margin-left:auto;font-size:9px;color:var(--green);font-weight:bold
+}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+.show-password{
+ position:absolute;right:9px;top:17px;margin:0;
+ padding:7px 9px;background:#1A2D4B;
+ color:#A9C7E9;font-size:10px;border-radius:6px
+}
+#connectBtn{
+ width:100%;height:49px;margin-top:24px;
+ border-radius:10px;letter-spacing:1px;
+ background:linear-gradient(100deg,#246BFF,#319FFF);
+ box-shadow:0 7px 23px rgba(40,123,255,.25);
+ transition:.2s
+}
+#connectBtn:hover{
+ box-shadow:0 7px 28px rgba(40,123,255,.45);
+ transform:translateY(-1px)
+}
+.login-footer{
+ text-align:center;border-top:1px solid #263B5B;
+ margin-top:23px;padding-top:17px;
+ color:#758BAE;font-size:10px;line-height:1.7
+}
+.login-footer strong{color:#A9C7E9}
+.login-lock{
+ display:flex;justify-content:center;align-items:center;
+ gap:6px;margin-top:13px;color:#6681A7;font-size:10px
+}
 @media(max-width:650px){
  .grid{grid-template-columns:repeat(2,1fr)}
  header{padding:17px}
  main{padding:18px 12px}
  .earnings-amount{font-size:30px}
+ #login{margin:42px auto 25px;padding:27px 21px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -72,248 +211,388 @@ td{color:#E2EBFA}
 </header>
 
 <main>
+
+<!-- ADMIN LOGIN -->
+<section class="card" id="login">
+
+ <div class="login-logo">V</div>
+
+ <div class="login-heading">
+  <h2>VIROX <span>ADMIN</span></h2>
+  <p>Secure Administration Portal<br>Authorized Access Only</p>
+ </div>
+
+ <div class="secure-label">
+  <span class="secure-dot"></span>
+  SECURE AUTHENTICATION
+ </div>
+
+ <div class="login-field">
+  <label>BACKEND SERVER</label>
+  <div class="server-lock" aria-label="Locked backend server">
+   <span>🔒</span>
+   <strong>VIROX KEY</strong>
+   <span class="server-status">SECURE</span>
+  </div>
+ </div>
+
+ <div class="login-field">
+  <label>ADMIN ACCESS TOKEN</label>
+  <div class="password-wrap">
+   <input id="token" type="password"
+    placeholder="Enter your secure admin token"
+    autocomplete="current-password">
+   <button type="button" class="show-password"
+    onclick="togglePassword()">SHOW</button>
+  </div>
+ </div>
+
+ <button id="connectBtn" onclick="connect()">
+  CONNECT DASHBOARD →
+ </button>
+
+ <div class="message" id="loginMsg" style="text-align:center">
+  Enter your admin credentials to continue.
+ </div>
+
+ <div class="login-lock">
+  <span>🔒</span> SECURE ACCESS • SESSION AUTHENTICATION
+ </div>
+
+ <div class="login-footer">
+  <strong>VIROX SENSI PRO</strong><br>
+  ADMIN CONTROL SYSTEM<br>
+  © 2026 VIROX. ALL RIGHTS RESERVED.
+ </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="dashboard">
+
 <h2>Admin Dashboard</h2>
 <div class="sub">Secure Key Management System</div>
 
-<section class="card" id="login">
-<h3>Admin Authentication</h3>
-<div class="sub">Connect to your VIROX backend</div>
-<input id="api" value="https://virox-key-backend.ayashsirimusic09.workers.dev" placeholder="Backend URL">
-<input id="token" type="password" placeholder="Enter Admin Token">
-<button id="connectBtn" onclick="connect()">CONNECT DASHBOARD</button>
-<div class="message" id="loginMsg">Your token is used for this page session only.</div>
-</section>
-
-<section id="dashboard">
-
 <div class="grid">
-<div class="stat"><small>TOTAL KEYS</small><strong class="blue" id="total">0</strong></div>
-<div class="stat"><small>ACTIVE KEYS</small><strong class="green" id="active">0</strong></div>
-<div class="stat"><small>USED KEYS</small><strong class="blue" id="used">0</strong></div>
-<div class="stat"><small>EXPIRED / BLOCKED</small><strong class="red" id="expired">0</strong></div>
+ <div class="stat">
+  <small>TOTAL KEYS</small>
+  <strong class="blue" id="total">0</strong>
+ </div>
+ <div class="stat">
+  <small>ACTIVE KEYS</small>
+  <strong class="green" id="active">0</strong>
+ </div>
+ <div class="stat">
+  <small>USED KEYS</small>
+  <strong class="blue" id="used">0</strong>
+ </div>
+ <div class="stat">
+  <small>EXPIRED / BLOCKED</small>
+  <strong class="red" id="expired">0</strong>
+ </div>
 </div>
 
+<!-- EARNINGS -->
 <div class="earnings">
-<div class="earnings-label">TOTAL VIROX EARNINGS</div>
-<div class="earnings-amount" id="earnings">$0.00</div>
-<div class="earning-details">
-<div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div>
-<div>EARNING PER KEY<strong>$0.01</strong></div>
-<div>100 USED KEYS<strong>$1.00</strong></div>
+ <div class="earnings-label">TOTAL VIROX EARNINGS</div>
+ <div class="earnings-amount" id="earnings">$0.00</div>
+
+ <div class="earning-details">
+  <div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div>
+  <div>EARNING PER KEY<strong>$0.01</strong></div>
+  <div>100 USED KEYS<strong>$1.00</strong></div>
+ </div>
+
+ <div class="message">
+  Earnings are calculated from unique successfully used keys.
+ </div>
 </div>
-<div class="message">Earnings are calculated from unique successfully used keys.</div>
+
+<!-- GENERATE KEY -->
+<div class="card">
+ <h3>Generate New Key</h3>
+ <div class="sub">Create an access key from your backend</div>
+
+ <div class="actions">
+  <button onclick="generateKey()">+ GENERATE NEW KEY</button>
+  <button class="secondary" onclick="loadKeys()">REFRESH DATA</button>
+ </div>
+
+ <div id="generated">
+  <div class="sub">GENERATED ACCESS KEY</div>
+  <strong id="newKey"></strong><br>
+  <button class="secondary" onclick="copyKey()">COPY KEY</button>
+ </div>
+
+ <div class="message" id="generateMsg"></div>
+</div>
+
+<!-- KEY MANAGEMENT -->
+<div class="card">
+ <h3>Key Management</h3>
+ <div class="sub">View and manage generated access keys</div>
+
+ <input id="search" placeholder="Search key or device ID..."
+  oninput="renderKeys()">
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>ACCESS KEY</th>
+     <th>STATUS</th>
+     <th>DEVICE ID</th>
+     <th>EXPIRY</th>
+     <th>ACTION</th>
+    </tr>
+   </thead>
+   <tbody id="keyRows">
+    <tr><td colspan="5">Connect to load keys.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="message" id="tableMsg"></div>
 </div>
 
 <div class="card">
-<h3>Generate New Key</h3>
-<div class="sub">Create an access key from your backend</div>
-<div class="actions">
-<button onclick="generateKey()">+ GENERATE NEW KEY</button>
-<button class="secondary" onclick="loadKeys()">REFRESH DATA</button>
-</div>
-<div id="generated">
-<div class="sub">GENERATED ACCESS KEY</div>
-<strong id="newKey"></strong><br>
-<button class="secondary" onclick="copyKey()">COPY KEY</button>
-</div>
-<div class="message" id="generateMsg"></div>
-</div>
-
-<div class="card">
-<h3>Key Management</h3>
-<div class="sub">View and manage generated access keys</div>
-<input id="search" placeholder="Search key or device ID..." oninput="renderKeys()">
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>ACCESS KEY</th>
-<th>STATUS</th>
-<th>DEVICE ID</th>
-<th>EXPIRY</th>
-<th>ACTION</th>
-</tr>
-</thead>
-<tbody id="keyRows">
-<tr><td colspan="5">Connect to load keys.</td></tr>
-</tbody>
-</table>
-</div>
-<div class="message" id="tableMsg"></div>
-</div>
-
-<div class="card">
-<div class="actions">
-<button class="secondary" onclick="logout()">LOG OUT</button>
-</div>
+ <div class="actions">
+  <button class="secondary" onclick="logout()">LOG OUT</button>
+ </div>
 </div>
 
 </section>
 </main>
 
 <script>
-let BASE="";
+/* FIXED BACKEND URL */
+const BASE="https://virox-key-backend.ayashsirimusic09.workers.dev";
+
 let TOKEN="";
 let keys=[];
 const EARNING_PER_KEY=0.01;
 
+function togglePassword(){
+ const input=document.getElementById("token");
+ const btn=document.querySelector(".show-password");
+
+ if(input.type==="password"){
+  input.type="text";
+  btn.textContent="HIDE";
+ }else{
+  input.type="password";
+  btn.textContent="SHOW";
+ }
+}
+
 function setStatus(text,color){
-const el=document.getElementById("status");
-el.textContent="● "+text;
-el.style.color=color;
+ const el=document.getElementById("status");
+ el.textContent="● "+text;
+ el.style.color=color;
 }
 
 async function request(path,method="GET",body){
-const response=await fetch(BASE+path,{
-method,
-headers:{
-"Authorization":"Bearer "+TOKEN,
-"Content-Type":"application/json"
-},
-...(body!==undefined?{body:JSON.stringify(body)}:{})
-});
-let data={};
-try{data=await response.json()}catch(e){}
-if(!response.ok)throw new Error(data.error||data.message||"Request failed ("+response.status+")");
-return data;
+ const response=await fetch(BASE+path,{
+  method,
+  headers:{
+   "Authorization":"Bearer "+TOKEN,
+   "Content-Type":"application/json"
+  },
+  ...(body!==undefined?{body:JSON.stringify(body)}:{})
+ });
+
+ let data={};
+ try{data=await response.json()}catch(e){}
+
+ if(!response.ok){
+  throw new Error(data.error||data.message||"Request failed ("+response.status+")");
+ }
+ return data;
 }
 
 async function connect(){
-const btn=document.getElementById("connectBtn");
-BASE=document.getElementById("api").value.trim().replace(/\/+$/,"");
-TOKEN=document.getElementById("token").value.trim();
-if(!BASE||!TOKEN){
-document.getElementById("loginMsg").textContent="Enter backend URL and Admin Token.";
-return;
-}
-btn.disabled=true;
-document.getElementById("loginMsg").textContent="Connecting...";
-try{
-await request("/api/admin/keys");
-document.getElementById("login").style.display="none";
-document.getElementById("dashboard").style.display="block";
-setStatus("CONNECTED","#22C58B");
-await loadKeys();
-}catch(e){
-document.getElementById("loginMsg").textContent="Connection failed: "+e.message;
-setStatus("CONNECTION FAILED","#FF5368");
-}finally{btn.disabled=false}
+ const btn=document.getElementById("connectBtn");
+ TOKEN=document.getElementById("token").value.trim();
+
+ if(!TOKEN){
+  document.getElementById("loginMsg").textContent="Enter Admin Token.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="CONNECTING...";
+ document.getElementById("loginMsg").textContent="Authenticating securely...";
+
+ try{
+  await request("/api/admin/keys");
+
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+
+  setStatus("CONNECTED","#22C58B");
+  await loadKeys();
+
+ }catch(e){
+  document.getElementById("loginMsg").textContent="Connection failed: "+e.message;
+  setStatus("CONNECTION FAILED","#FF5368");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="CONNECT DASHBOARD →";
+ }
 }
 
 function isTrue(value){
-return value===true||value===1||value==="1";
+ return value===true||value===1||value==="1";
 }
 
 function getStatus(k){
-if(isTrue(k.blocked))return "blocked";
-if(isTrue(k.used))return "used";
-if(k.expires_at&&Number(k.expires_at)*1000<Date.now())return "expired";
-return "active";
+ if(isTrue(k.blocked))return "blocked";
+ if(isTrue(k.used))return "used";
+ if(k.expires_at&&Number(k.expires_at)*1000<Date.now())return "expired";
+ return "active";
 }
 
 async function loadKeys(){
-const msg=document.getElementById("tableMsg");
-msg.textContent="Loading keys...";
-try{
-const data=await request("/api/admin/keys");
-keys=Array.isArray(data)?data:(data.keys||data.data||[]);
-if(!Array.isArray(keys))throw new Error("Unexpected keys response.");
-updateStats();
-renderKeys();
-msg.textContent="Data refreshed successfully.";
-}catch(e){msg.textContent="Could not load keys: "+e.message}
+ const msg=document.getElementById("tableMsg");
+ msg.textContent="Loading keys...";
+
+ try{
+  const data=await request("/api/admin/keys");
+  keys=Array.isArray(data)?data:(data.keys||data.data||[]);
+
+  if(!Array.isArray(keys)){
+   throw new Error("Unexpected keys response.");
+  }
+
+  updateStats();
+  renderKeys();
+  msg.textContent="Data refreshed successfully.";
+
+ }catch(e){
+  msg.textContent="Could not load keys: "+e.message;
+ }
 }
 
 function updateStats(){
-const counts={active:0,used:0,expired:0,blocked:0};
-keys.forEach(k=>counts[getStatus(k)]++);
-const totalUsed=counts.used;
-const totalEarnings=totalUsed*EARNING_PER_KEY;
+ const counts={active:0,used:0,expired:0,blocked:0};
 
-document.getElementById("total").textContent=keys.length;
-document.getElementById("active").textContent=counts.active;
-document.getElementById("used").textContent=totalUsed;
-document.getElementById("expired").textContent=counts.expired+counts.blocked;
-document.getElementById("earningUsed").textContent=totalUsed;
-document.getElementById("earnings").textContent="$"+totalEarnings.toFixed(2);
+ keys.forEach(k=>counts[getStatus(k)]++);
+
+ const totalUsed=counts.used;
+ const totalEarnings=totalUsed*EARNING_PER_KEY;
+
+ document.getElementById("total").textContent=keys.length;
+ document.getElementById("active").textContent=counts.active;
+ document.getElementById("used").textContent=totalUsed;
+ document.getElementById("expired").textContent=counts.expired+counts.blocked;
+ document.getElementById("earningUsed").textContent=totalUsed;
+ document.getElementById("earnings").textContent="$"+totalEarnings.toFixed(2);
 }
 
 function renderKeys(){
-const q=document.getElementById("search").value.toLowerCase();
-const rows=keys.filter(k=>
-String(k.key||"").toLowerCase().includes(q)||
-String(k.device_id||"").toLowerCase().includes(q)
-);
-const tbody=document.getElementById("keyRows");
-if(!rows.length){
-tbody.innerHTML='<tr><td colspan="5">No matching keys found.</td></tr>';
-return;
-}
-tbody.innerHTML=rows.map(k=>{
-const status=getStatus(k);
-const expiry=k.expires_at?
-new Date(Number(k.expires_at)*1000).toLocaleString():"—";
-const key=String(k.key||"");
-const device=String(k.device_id||"—");
-return `<tr>
-<td>${escapeHTML(key)}</td>
-<td><span class="tag ${status}">${status.toUpperCase()}</span></td>
-<td>${escapeHTML(device)}</td>
-<td>${escapeHTML(expiry)}</td>
-<td>${status==="blocked"?"—":
-`<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`}
-</td>
-</tr>`;
-}).join("");
+ const q=document.getElementById("search").value.toLowerCase();
+
+ const rows=keys.filter(k=>
+  String(k.key||"").toLowerCase().includes(q)||
+  String(k.device_id||"").toLowerCase().includes(q)
+ );
+
+ const tbody=document.getElementById("keyRows");
+
+ if(!rows.length){
+  tbody.innerHTML='<tr><td colspan="5">No matching keys found.</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML=rows.map(k=>{
+  const status=getStatus(k);
+  const expiry=k.expires_at?
+   new Date(Number(k.expires_at)*1000).toLocaleString():"—";
+
+  const key=String(k.key||"");
+  const device=String(k.device_id||"—");
+
+  return `<tr>
+   <td>${escapeHTML(key)}</td>
+   <td><span class="tag ${status}">${status.toUpperCase()}</span></td>
+   <td>${escapeHTML(device)}</td>
+   <td>${escapeHTML(expiry)}</td>
+   <td>${status==="blocked"?"—":
+   `<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`}
+   </td>
+  </tr>`;
+ }).join("");
 }
 
 function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
 async function generateKey(){
-const msg=document.getElementById("generateMsg");
-msg.textContent="Generating...";
-try{
-const data=await request("/api/admin/generate","POST",{});
-const key=data.key||data.data?.key;
-if(!key)throw new Error("Backend did not return a key.");
-document.getElementById("newKey").textContent=key;
-document.getElementById("generated").style.display="block";
-msg.textContent="Key generated successfully.";
-await loadKeys();
-}catch(e){msg.textContent="Generation failed: "+e.message}
+ const msg=document.getElementById("generateMsg");
+ msg.textContent="Generating...";
+
+ try{
+  const data=await request("/api/admin/generate","POST",{});
+  const key=data.key||data.data?.key;
+
+  if(!key)throw new Error("Backend did not return a key.");
+
+  document.getElementById("newKey").textContent=key;
+  document.getElementById("generated").style.display="block";
+  msg.textContent="Key generated successfully.";
+
+  await loadKeys();
+
+ }catch(e){
+  msg.textContent="Generation failed: "+e.message;
+ }
 }
 
 async function blockKey(encoded){
-const key=decodeURIComponent(encoded);
-if(!confirm("Block this key?"))return;
-try{
-await request("/api/admin/block","POST",{key});
-alert("Block request completed.");
-await loadKeys();
-}catch(e){alert("Block failed: "+e.message)}
+ const key=decodeURIComponent(encoded);
+
+ if(!confirm("Block this key?"))return;
+
+ try{
+  await request("/api/admin/block","POST",{key});
+  alert("Block request completed.");
+  await loadKeys();
+
+ }catch(e){
+  alert("Block failed: "+e.message);
+ }
 }
 
 async function copyKey(){
-const key=document.getElementById("newKey").textContent;
-try{
-await navigator.clipboard.writeText(key);
-alert("Key copied.");
-}catch(e){alert("Copy failed. Please select and copy the key.")}
+ const key=document.getElementById("newKey").textContent;
+
+ try{
+  await navigator.clipboard.writeText(key);
+  alert("Key copied.");
+ }catch(e){
+  alert("Copy failed. Please select and copy the key.");
+ }
 }
 
 function logout(){
-TOKEN="";
-keys=[];
-document.getElementById("token").value="";
-document.getElementById("dashboard").style.display="none";
-document.getElementById("login").style.display="block";
-document.getElementById("generated").style.display="none";
-setStatus("DISCONNECTED","#F4B942");
+ TOKEN="";
+ keys=[];
+
+ document.getElementById("token").value="";
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("generated").style.display="none";
+ document.getElementById("loginMsg").textContent="Enter your admin credentials to continue.";
+
+ setStatus("DISCONNECTED","#F4B942");
 }
 </script>
+
 </body>
 </html>
