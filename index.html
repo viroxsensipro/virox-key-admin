@@ -1,599 +1,108 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080D19">
-<title>VIROX ADMIN DASHBOARD</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080D19"><title>VIROX ADMIN DASHBOARD</title>
 <style>
-:root{
- --bg:#080D19;--panel:#101A2D;--line:#223451;
- --blue:#287BFF;--cyan:#46C8FF;--text:#F3F7FF;
- --muted:#91A3C2;--green:#22C58B;--red:#FF5368;
- --yellow:#F4B942;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 50% 35%,#11294b 0%,#080D19 65%);
- color:var(--text);font-family:Arial,sans-serif;min-height:100vh
-}
-header{
- padding:20px 5%;border-bottom:1px solid var(--line);
- display:flex;justify-content:space-between;align-items:center;
- background:rgba(11,18,34,.9);gap:12px;flex-wrap:wrap
-}
-.brand{font-size:19px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--cyan)}
-.status{font-size:12px;color:var(--yellow)}
-main{max-width:1150px;margin:auto;padding:25px 16px}
-h2{font-size:22px;margin:0 0 7px}
-.sub{color:var(--muted);font-size:13px}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:15px;padding:19px;margin-top:18px
-}
-input{
- width:100%;padding:14px;margin-top:9px;border-radius:9px;
- border:1px solid var(--line);background:#091326;
- color:white;font-size:14px;outline:none
-}
-input:focus{border-color:var(--blue)}
-button{
- border:0;border-radius:9px;padding:13px 17px;
- background:var(--blue);color:white;font-weight:800;
- cursor:pointer;font-size:13px;margin-top:12px
-}
-button.secondary{background:#203451}
-button.danger{background:#A92E43}
-button:disabled{opacity:.5;cursor:not-allowed}
-.grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:13px;margin-top:18px
-}
-.stat{
- background:var(--panel);border:1px solid var(--line);
- border-radius:13px;padding:17px;min-width:0
-}
-.stat small{color:var(--muted);font-size:12px}
-.stat strong{display:block;font-size:27px;margin-top:10px}
-.blue{color:var(--cyan)}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.actions button{flex:1}
-.table-wrap{overflow-x:auto}
-table{
- width:100%;border-collapse:collapse;min-width:650px;margin-top:12px
-}
-th,td{
- text-align:left;padding:13px 10px;
- border-bottom:1px solid var(--line);font-size:12px
-}
-th{color:var(--muted);font-weight:600}
-td{color:#E2EBFA}
-.tag{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
-.tag.active{background:#123C35;color:#50E0B0}
-.tag.used{background:#17365E;color:#72B8FF}
-.tag.expired{background:#49391B;color:#FFD16B}
-.tag.blocked{background:#4B202B;color:#FF8291}
-.message{font-size:12px;color:var(--muted);margin-top:10px}
-#dashboard{display:none}
-#generated{
- display:none;background:#091326;border:1px dashed var(--cyan);
- padding:15px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere
-}
-#generated strong{color:var(--cyan);font-size:17px}
-.earnings{
- background:linear-gradient(135deg,#102D36,#101A2D 65%);
- border:1px solid #236052;border-radius:15px;
- padding:21px;margin-top:18px
-}
-.earnings-label{color:#A6C9C0;font-size:12px;letter-spacing:1px}
-.earnings-amount{
- color:var(--green);font-size:35px;font-weight:900;margin:10px 0
-}
-.earning-details{
- display:flex;justify-content:space-between;
- gap:12px;flex-wrap:wrap;margin-top:14px
-}
-.earning-details div{font-size:13px;color:var(--muted)}
-.earning-details strong{display:block;color:white;margin-top:6px}
-
-/* ADMIN LOGIN */
-#login{
- max-width:440px;margin:65px auto 35px;
- padding:32px 27px;
- background:linear-gradient(145deg,rgba(19,35,62,.97),rgba(10,19,36,.98));
- border:1px solid #29466D;border-radius:20px;
- box-shadow:0 20px 65px rgba(0,0,0,.45),0 0 35px rgba(40,123,255,.09);
- position:relative;overflow:hidden
-}
-#login:before{
- content:"";position:absolute;top:0;left:15%;right:15%;
- height:2px;
- background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)
-}
-.login-logo{
- width:66px;height:66px;margin:0 auto 19px;
- border-radius:19px;display:flex;align-items:center;
- justify-content:center;font-size:25px;font-weight:900;
- color:white;background:linear-gradient(145deg,#287BFF,#1743A0);
- border:1px solid #58BFFF;
- box-shadow:0 0 28px rgba(40,123,255,.35)
-}
-.login-heading{text-align:center}
-.login-heading h2{
- font-size:23px;letter-spacing:1.2px;margin:0 0 9px
-}
-.login-heading h2 span{color:var(--cyan)}
-.login-heading p{
- color:var(--muted);font-size:12px;line-height:1.6;margin:0
-}
-.secure-label{
- display:flex;align-items:center;justify-content:center;
- gap:7px;margin:23px 0 20px;color:#70D8B7;
- font-size:10px;font-weight:bold;letter-spacing:1.5px
-}
-.secure-dot{
- width:7px;height:7px;border-radius:50%;
- background:var(--green);box-shadow:0 0 10px var(--green)
-}
-.login-field{margin-top:16px}
-.login-field label{
- font-size:11px;color:#B9C9E2;font-weight:bold;letter-spacing:.7px
-}
-.login-field input{
- background:#081326;border:1px solid #2A4265;
- height:49px;padding:0 14px;margin-top:9px;
- border-radius:10px;font-size:13px
-}
-.login-field input:focus{
- border-color:var(--cyan);
- box-shadow:0 0 0 3px rgba(70,200,255,.08)
-}
-.server-lock{
- display:flex;align-items:center;gap:12px;
- width:100%;height:49px;margin-top:9px;padding:0 14px;
- border:1px solid #2A4265;border-radius:10px;
- background:#081326;color:var(--cyan);
- cursor:default;user-select:none
-}
-.server-lock strong{font-size:13px;letter-spacing:1px}
-.server-status{
- margin-left:auto;font-size:9px;color:var(--green);font-weight:bold
-}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:65px}
-.show-password{
- position:absolute;right:9px;top:17px;margin:0;
- padding:7px 9px;background:#1A2D4B;
- color:#A9C7E9;font-size:10px;border-radius:6px
-}
-#connectBtn{
- width:100%;height:49px;margin-top:24px;
- border-radius:10px;letter-spacing:1px;
- background:linear-gradient(100deg,#246BFF,#319FFF);
- box-shadow:0 7px 23px rgba(40,123,255,.25);
- transition:.2s
-}
-#connectBtn:hover{
- box-shadow:0 7px 28px rgba(40,123,255,.45);
- transform:translateY(-1px)
-}
-.login-footer{
- text-align:center;border-top:1px solid #263B5B;
- margin-top:23px;padding-top:17px;
- color:#758BAE;font-size:10px;line-height:1.7
-}
-.login-footer strong{color:#A9C7E9}
-.login-lock{
- display:flex;justify-content:center;align-items:center;
- gap:6px;margin-top:13px;color:#6681A7;font-size:10px
-}
-@media(max-width:650px){
- .grid{grid-template-columns:repeat(2,1fr)}
- header{padding:17px}
- main{padding:18px 12px}
- .earnings-amount{font-size:30px}
- #login{margin:42px auto 25px;padding:27px 21px}
-}
+:root{--bg:#080D19;--panel:#101A2D;--line:#223451;--blue:#287BFF;--cyan:#46C8FF;--text:#F3F7FF;--muted:#91A3C2;--green:#22C58B;--red:#FF5368;--yellow:#F4B942}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#11294b 0%,#080D19 65%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:rgba(11,18,34,.9);gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}.status{font-size:12px;color:var(--yellow)}
+main{max-width:1150px;margin:auto;padding:25px 16px}h2{font-size:22px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
+.card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-top:18px}
+input,select{width:100%;padding:14px;margin-top:9px;border-radius:9px;border:1px solid var(--line);background:#091326;color:white;font-size:14px;outline:none}
+button{border:0;border-radius:9px;padding:13px 17px;background:var(--blue);color:white;font-weight:800;cursor:pointer;font-size:13px;margin-top:12px}
+button.secondary{background:#203451}button.danger{background:#A92E43}button.success{background:#147A5B}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}.stat{min-width:0;margin:0}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:10px}
+.blue{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px;margin-top:12px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}th{color:var(--muted);font-weight:600}td{color:#E2EBFA}
+.tag{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}.tag.active{background:#123C35;color:#50E0B0}.tag.used{background:#17365E;color:#72B8FF}.tag.expired{background:#49391B;color:#FFD16B}.tag.blocked{background:#4B202B;color:#FF8291}
+.message{font-size:12px;color:var(--muted);margin-top:10px}#dashboard{display:none}#generated{display:none;background:#091326;border:1px dashed var(--cyan);padding:15px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}#generated strong{color:var(--cyan);font-size:17px}
+.earnings{background:linear-gradient(135deg,#102D36,#101A2D 65%);border:1px solid #236052;border-radius:15px;padding:21px;margin-top:18px}.earnings-label{color:#A6C9C0;font-size:12px;letter-spacing:1px}.earnings-amount{color:var(--green);font-size:35px;font-weight:900;margin:10px 0}.earning-details{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}.earning-details div{font-size:13px;color:var(--muted)}.earning-details strong{display:block;color:white;margin-top:6px}
+#login{max-width:440px;margin:65px auto 35px;padding:32px 27px;background:linear-gradient(145deg,rgba(19,35,62,.97),rgba(10,19,36,.98));border:1px solid #29466D;border-radius:20px;box-shadow:0 20px 65px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.login-logo{width:66px;height:66px;margin:0 auto 19px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;background:linear-gradient(145deg,#287BFF,#1743A0);border:1px solid #58BFFF}
+.login-heading{text-align:center}.login-heading h2{font-size:23px;letter-spacing:1.2px}.login-heading h2 span{color:var(--cyan)}.login-heading p{color:var(--muted);font-size:12px;line-height:1.6}
+.login-field{margin-top:16px}.login-field label{font-size:11px;color:#B9C9E2;font-weight:bold;letter-spacing:.7px}.login-field input{height:49px;padding:0 14px;background:#081326}
+.password-wrap{position:relative}.password-wrap input{padding-right:65px}.show-password{position:absolute;right:9px;top:17px;margin:0;padding:7px 9px;background:#1A2D4B;font-size:10px}
+#connectBtn{width:100%;height:49px;margin-top:24px;background:linear-gradient(100deg,#246BFF,#319FFF)}.login-footer{text-align:center;border-top:1px solid #263B5B;margin-top:23px;padding-top:17px;color:#758BAE;font-size:10px;line-height:1.7}
+.rotation-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px;background:#091326;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.small-btn{padding:8px 10px;margin:2px;font-size:11px}.link-url{max-width:280px;overflow-wrap:anywhere}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:17px}main{padding:18px 12px}.earnings-amount{font-size:30px}#login{margin:42px auto 25px;padding:27px 21px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="brand">VIROX <span>SENSI PRO</span></div>
- <div class="status" id="status">● DISCONNECTED</div>
-</header>
-
+<header><div class="brand">VIROX <span>SENSI PRO</span></div><div class="status" id="status">● DISCONNECTED</div></header>
 <main>
-
 <section class="card" id="login">
- <div class="login-logo">V</div>
-
- <div class="login-heading">
-  <h2>VIROX <span>ADMIN</span></h2>
-  <p>Secure Administration Portal<br>Authorized Access Only</p>
- </div>
-
- <div class="secure-label">
-  <span class="secure-dot"></span>
-  SECURE AUTHENTICATION
- </div>
-
- <div class="login-field">
-  <label>BACKEND SERVER</label>
-  <div class="server-lock">
-   <span>🔒</span>
-   <strong>VIROX KEY</strong>
-   <span class="server-status">SECURE</span>
-  </div>
- </div>
-
- <div class="login-field">
-  <label>ADMIN ACCESS TOKEN</label>
-  <div class="password-wrap">
-   <input id="token" type="password"
-    placeholder="Enter your secure admin token"
-    autocomplete="current-password">
-   <button type="button" class="show-password"
-    onclick="togglePassword()">SHOW</button>
-  </div>
- </div>
-
- <button id="connectBtn" onclick="connect()">
-  CONNECT DASHBOARD →
- </button>
-
- <div class="message" id="loginMsg" style="text-align:center">
-  Enter your admin credentials to continue.
- </div>
-
- <div class="login-lock">
-  <span>🔒</span> SECURE ACCESS • SESSION AUTHENTICATION
- </div>
-
- <div class="login-footer">
-  <strong>VIROX SENSI PRO</strong><br>
-  ADMIN CONTROL SYSTEM<br>
-  © 2026 VIROX. ALL RIGHTS RESERVED.
- </div>
+ <div class="login-logo">V</div><div class="login-heading"><h2>VIROX <span>ADMIN</span></h2><p>Secure Administration Portal<br>Authorized Access Only</p></div>
+ <p class="message" style="text-align:center">SECURE AUTHENTICATION</p>
+ <div class="login-field"><label>BACKEND SERVER</label><input value="🔒 VIROX KEY — SECURE" disabled></div>
+ <div class="login-field"><label>ADMIN ACCESS TOKEN</label><div class="password-wrap"><input id="token" type="password" placeholder="Enter your secure admin token"><button type="button" class="show-password" onclick="togglePassword()">SHOW</button></div></div>
+ <button id="connectBtn" onclick="connect()">CONNECT DASHBOARD →</button><div class="message" id="loginMsg">Enter your admin credentials to continue.</div>
+ <div class="login-footer"><strong>VIROX SENSI PRO</strong><br>ADMIN CONTROL SYSTEM<br>© 2026 VIROX. ALL RIGHTS RESERVED.</div>
 </section>
-
 <section id="dashboard">
-
-<h2>Admin Dashboard</h2>
-<div class="sub">Secure Key Management System</div>
-
+<h2>Admin Dashboard</h2><div class="sub">Secure Key Management System</div>
 <div class="grid">
- <div class="stat"><small>TOTAL KEYS</small><strong class="blue" id="total">0</strong></div>
- <div class="stat"><small>ACTIVE KEYS</small><strong class="green" id="active">0</strong></div>
- <div class="stat"><small>USED KEYS</small><strong class="blue" id="used">0</strong></div>
- <div class="stat"><small>EXPIRED / BLOCKED</small><strong class="red" id="expired">0</strong></div>
+ <div class="stat"><small>TOTAL KEYS</small><strong class="blue" id="total">0</strong></div><div class="stat"><small>ACTIVE KEYS</small><strong class="green" id="active">0</strong></div><div class="stat"><small>USED KEYS</small><strong class="blue" id="used">0</strong></div><div class="stat"><small>EXPIRED / BLOCKED</small><strong class="red" id="expired">0</strong></div>
 </div>
+<div class="earnings"><div class="earnings-label">TOTAL VIROX EARNINGS</div><div class="earnings-amount" id="earnings">$0.00</div><div class="earning-details"><div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div><div>EARNING PER KEY<strong>$0.01</strong></div><div>100 USED KEYS<strong>$1.00</strong></div></div><div class="message">Earnings are calculated from unique successfully used keys.</div></div>
+<div class="card"><h3>Generate New Key</h3><div class="sub">Create an access key from your backend</div><div class="actions"><button onclick="generateKey()">+ GENERATE NEW KEY</button><button class="secondary" onclick="loadKeys()">REFRESH DATA</button></div><div id="generated"><div class="sub">GENERATED ACCESS KEY</div><strong id="newKey"></strong><br><button class="secondary" onclick="copyKey()">COPY KEY</button></div><div class="message" id="generateMsg"></div></div>
+<div class="card"><h3>Key Management</h3><div class="sub">View and manage generated access keys</div><input id="search" placeholder="Search key or device ID..." oninput="renderKeys()"><div class="table-wrap"><table><thead><tr><th>ACCESS KEY</th><th>STATUS</th><th>DEVICE ID</th><th>EXPIRY</th><th>ACTION</th></tr></thead><tbody id="keyRows"><tr><td colspan="5">Connect to load keys.</td></tr></tbody></table></div><div class="message" id="tableMsg"></div></div>
 
-<div class="earnings">
- <div class="earnings-label">TOTAL VIROX EARNINGS</div>
- <div class="earnings-amount" id="earnings">$0.00</div>
- <div class="earning-details">
-  <div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div>
-  <div>EARNING PER KEY<strong>$0.01</strong></div>
-  <div>100 USED KEYS<strong>$1.00</strong></div>
+<div class="card" id="rotationPanel">
+ <h3>Link Rotation Management</h3><div class="sub">Shared VPlink list with independent sequence and history for every device.</div>
+ <div class="login-field"><label>ROTATION ADMIN TOKEN — SEPARATE WORKER SECRET</label><input id="rotationToken" type="password" placeholder="Enter ROTATION_ADMIN_TOKEN"><div class="message">Enter the secret configured in your virox-link-rotation Worker. It is separate from the Key Backend token.</div></div>
+ <div class="actions"><button onclick="connectRotation()">CONNECT LINK SERVER</button><button class="secondary" onclick="loadRotation()" id="rotationRefresh" disabled>REFRESH ROTATION</button></div><div class="message" id="rotationMsg">Link server not connected.</div>
+ <div class="grid">
+  <div class="stat"><small>TOTAL LINKS</small><strong class="blue" id="rTotalLinks">—</strong></div><div class="stat"><small>ACTIVE LINKS</small><strong class="green" id="rActiveLinks">—</strong></div><div class="stat"><small>REGISTERED DEVICES</small><strong class="blue" id="rDevices">—</strong></div><div class="stat"><small>ROTATION STATUS</small><strong id="rStatus" style="font-size:18px">—</strong></div>
  </div>
- <div class="message">Earnings are calculated from unique successfully used keys.</div>
+ <div class="rotation-switch"><div><strong>GLOBAL LINK ROTATION</strong><div class="message">Switch applies to all devices.</div></div><button id="rotationToggle" onclick="toggleRotation()" disabled>ENABLE / DISABLE</button></div>
+ <h3 style="margin-top:25px">Add New VPlink</h3><input id="newRotationLink" placeholder="https://vplink.in/your-link"><button onclick="addRotationLink()" id="addRotationBtn" disabled>+ ADD LINK</button>
+ <h3 style="margin-top:25px">Shared Link List</h3><div class="sub">New links become available to all devices. Device histories are retained.</div>
+ <div class="table-wrap"><table style="min-width:620px"><thead><tr><th>#</th><th>LINK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="rotationRows"><tr><td colspan="4">Connect Link Server to load links.</td></tr></tbody></table></div>
+ <h3 style="margin-top:25px">Device Rotation & History</h3><div class="sub">Select a device to inspect its issued links.</div>
+ <select id="deviceSelect" onchange="loadDeviceHistory()" disabled><option value="">Select device</option></select>
+ <div class="actions"><button class="secondary" onclick="loadDevices()" id="deviceRefresh" disabled>REFRESH DEVICES</button><button class="danger" onclick="resetSelectedDevice()" id="deviceReset" disabled>RESET SELECTED DEVICE</button></div>
+ <div class="table-wrap"><table style="min-width:520px"><thead><tr><th>CYCLE</th><th>LINK</th><th>ISSUED AT</th></tr></thead><tbody id="historyRows"><tr><td colspan="3">Select a device to view history.</td></tr></tbody></table></div>
 </div>
-
-<div class="card">
- <h3>Generate New Key</h3>
- <div class="sub">Create an access key from your backend</div>
- <div class="actions">
-  <button onclick="generateKey()">+ GENERATE NEW KEY</button>
-  <button class="secondary" onclick="loadKeys()">REFRESH DATA</button>
- </div>
- <div id="generated">
-  <div class="sub">GENERATED ACCESS KEY</div>
-  <strong id="newKey"></strong><br>
-  <button class="secondary" onclick="copyKey()">COPY KEY</button>
- </div>
- <div class="message" id="generateMsg"></div>
-</div>
-
-<div class="card">
- <h3>Key Management</h3>
- <div class="sub">View and manage generated access keys</div>
- <input id="search" placeholder="Search key or device ID..." oninput="renderKeys()">
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>ACCESS KEY</th><th>STATUS</th><th>DEVICE ID</th>
-     <th>EXPIRY</th><th>ACTION</th>
-    </tr>
-   </thead>
-   <tbody id="keyRows">
-    <tr><td colspan="5">Connect to load keys.</td></tr>
-   </tbody>
-  </table>
- </div>
- <div class="message" id="tableMsg"></div>
-</div>
-
-<div class="card">
- <div class="actions">
-  <button class="secondary" onclick="logout()">LOG OUT</button>
- </div>
-</div>
-
+<div class="card"><button class="secondary" onclick="logout()">LOG OUT</button></div>
 </section>
 </main>
-
 <script>
 const BASE="https://virox-key-backend.ayashsirimusic09.workers.dev";
-const SESSION_KEY="virox_admin_session";
-const EARNING_PER_KEY=0.01;
+const ROTATION_BASE="https://virox-link-rotation.ayashsirimusic09.workers.dev";
+const SESSION_KEY="virox_admin_session",ROTATION_SESSION_KEY="virox_rotation_admin_session",EARNING_PER_KEY=.01;
+let TOKEN="",ROTATION_TOKEN="",keys=[],rotationData=null,rotationConnected=false;
+function togglePassword(){let x=document.getElementById("token"),b=document.querySelector(".show-password");x.type=x.type==="password"?"text":"password";b.textContent=x.type==="password"?"SHOW":"HIDE"}
+function setStatus(t,c){let e=document.getElementById("status");e.textContent="● "+t;e.style.color=c}
+function showDashboard(){document.getElementById("login").style.display="none";document.getElementById("dashboard").style.display="block";setStatus("CONNECTED","#22C58B")}
+function showLogin(m){document.getElementById("dashboard").style.display="none";document.getElementById("login").style.display="block";if(m)document.getElementById("loginMsg").textContent=m;setStatus("DISCONNECTED","#F4B942")}
+async function request(path,method="GET",body){let r=await fetch(BASE+path,{method,headers:{"Authorization":"Bearer "+TOKEN,"Content-Type":"application/json"},...(body!==undefined?{body:JSON.stringify(body)}:{})});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(d.error||d.message||"Request failed ("+r.status+")");return d}
+async function rotationRequest(path,method="GET",body){let r=await fetch(ROTATION_BASE+path,{method,headers:{"Authorization":"Bearer "+ROTATION_TOKEN,"Content-Type":"application/json"},...(body!==undefined?{body:JSON.stringify(body)}:{})});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(d.error||d.message||"Rotation request failed ("+r.status+")");return d}
+async function connect(){let b=document.getElementById("connectBtn"),v=document.getElementById("token").value.trim();if(!v){document.getElementById("loginMsg").textContent="Enter Admin Token.";return}TOKEN=v;b.disabled=true;b.textContent="CONNECTING...";try{await request("/api/admin/keys");sessionStorage.setItem(SESSION_KEY,TOKEN);showDashboard();await loadKeys();let rt=sessionStorage.getItem(ROTATION_SESSION_KEY);if(rt){ROTATION_TOKEN=rt;document.getElementById("rotationToken").value=rt;try{await connectRotation(false)}catch(e){}}}catch(e){TOKEN="";sessionStorage.removeItem(SESSION_KEY);document.getElementById("loginMsg").textContent="Connection failed: "+e.message;setStatus("CONNECTION FAILED","#FF5368")}finally{b.disabled=false;b.textContent="CONNECT DASHBOARD →"}}
+function isTrue(v){return v===true||v===1||v==="1"}function getStatus(k){if(isTrue(k.blocked))return"blocked";if(isTrue(k.used))return"used";if(k.expires_at&&Number(k.expires_at)*1000<Date.now())return"expired";return"active"}
+async function loadKeys(){let m=document.getElementById("tableMsg");m.textContent="Loading keys...";try{let d=await request("/api/admin/keys");keys=Array.isArray(d)?d:(d.keys||d.data||[]);if(!Array.isArray(keys))throw Error("Unexpected keys response");updateStats();renderKeys();m.textContent="Data refreshed successfully."}catch(e){m.textContent="Could not load keys: "+e.message;if(/401|403|unauthorized|invalid token/i.test(e.message))logout("Session expired. Please login again.")}}
+function updateStats(){let c={active:0,used:0,expired:0,blocked:0};keys.forEach(k=>c[getStatus(k)]++);total.textContent=keys.length;active.textContent=c.active;used.textContent=c.used;expired.textContent=c.expired+c.blocked;earningUsed.textContent=c.used;earnings.textContent="$"+(c.used*EARNING_PER_KEY).toFixed(2)}
+function renderKeys(){let q=search.value.toLowerCase(),a=keys.filter(k=>String(k.key||"").toLowerCase().includes(q)||String(k.device_id||"").toLowerCase().includes(q));keyRows.innerHTML=a.length?a.map(k=>{let s=getStatus(k),ex=k.expires_at?new Date(Number(k.expires_at)*1000).toLocaleString():"—",key=String(k.key||"");return `<tr><td>${esc(key)}</td><td><span class="tag ${s}">${s.toUpperCase()}</span></td><td>${esc(k.device_id||"—")}</td><td>${esc(ex)}</td><td>${s==="blocked"?"—":`<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`}</td></tr>`}).join(""):'<tr><td colspan="5">No matching keys found.</td></tr>'}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function generateKey(){generateMsg.textContent="Generating...";try{let d=await request("/api/admin/generate","POST",{}),k=d.key||d.data?.key;if(!k)throw Error("Backend did not return a key");newKey.textContent=k;generated.style.display="block";generateMsg.textContent="Key generated successfully.";await loadKeys()}catch(e){generateMsg.textContent="Generation failed: "+e.message}}
+async function blockKey(x){let key=decodeURIComponent(x);if(!confirm("Block this key?"))return;try{await request("/api/admin/block","POST",{key});alert("Block request completed.");await loadKeys()}catch(e){alert("Block failed: "+e.message)}}
+async function copyKey(){try{await navigator.clipboard.writeText(newKey.textContent);alert("Key copied.")}catch(e){alert("Copy failed. Please select and copy the key.")}}
 
-let TOKEN="";
-let keys=[];
-
-function togglePassword(){
- const input=document.getElementById("token");
- const btn=document.querySelector(".show-password");
- input.type=input.type==="password"?"text":"password";
- btn.textContent=input.type==="password"?"SHOW":"HIDE";
-}
-
-function setStatus(text,color){
- const el=document.getElementById("status");
- el.textContent="● "+text;
- el.style.color=color;
-}
-
-function showDashboard(){
- document.getElementById("login").style.display="none";
- document.getElementById("dashboard").style.display="block";
- setStatus("CONNECTED","#22C58B");
-}
-
-function showLogin(message){
- document.getElementById("dashboard").style.display="none";
- document.getElementById("login").style.display="block";
- if(message)document.getElementById("loginMsg").textContent=message;
- setStatus("DISCONNECTED","#F4B942");
-}
-
-async function request(path,method="GET",body){
- const response=await fetch(BASE+path,{
-  method,
-  headers:{
-   "Authorization":"Bearer "+TOKEN,
-   "Content-Type":"application/json"
-  },
-  ...(body!==undefined?{body:JSON.stringify(body)}:{})
- });
-
- let data={};
- try{data=await response.json()}catch(e){}
-
- if(!response.ok){
-  throw new Error(data.error||data.message||"Request failed ("+response.status+")");
- }
- return data;
-}
-
-async function connect(){
- const btn=document.getElementById("connectBtn");
- const entered=document.getElementById("token").value.trim();
-
- if(!entered){
-  document.getElementById("loginMsg").textContent="Enter Admin Token.";
-  return;
- }
-
- TOKEN=entered;
- btn.disabled=true;
- btn.textContent="CONNECTING...";
- document.getElementById("loginMsg").textContent="Authenticating securely...";
-
- try{
-  await request("/api/admin/keys");
-
-  // Save token for page refresh restoration
-  sessionStorage.setItem(SESSION_KEY,TOKEN);
-
-  showDashboard();
-  await loadKeys();
-
- }catch(e){
-  TOKEN="";
-  sessionStorage.removeItem(SESSION_KEY);
-  document.getElementById("loginMsg").textContent="Connection failed: "+e.message;
-  setStatus("CONNECTION FAILED","#FF5368");
- }finally{
-  btn.disabled=false;
-  btn.textContent="CONNECT DASHBOARD →";
- }
-}
-
-function isTrue(value){
- return value===true||value===1||value==="1";
-}
-
-function getStatus(k){
- if(isTrue(k.blocked))return "blocked";
- if(isTrue(k.used))return "used";
- if(k.expires_at&&Number(k.expires_at)*1000<Date.now())return "expired";
- return "active";
-}
-
-async function loadKeys(){
- const msg=document.getElementById("tableMsg");
- msg.textContent="Loading keys...";
-
- try{
-  const data=await request("/api/admin/keys");
-  keys=Array.isArray(data)?data:(data.keys||data.data||[]);
-
-  if(!Array.isArray(keys))throw new Error("Unexpected keys response.");
-
-  updateStats();
-  renderKeys();
-  msg.textContent="Data refreshed successfully.";
-
- }catch(e){
-  msg.textContent="Could not load keys: "+e.message;
-
-  // Keep dashboard visible for temporary network errors.
-  // Only clear session if backend explicitly rejects authentication.
-  if(/401|403|unauthorized|invalid token/i.test(e.message)){
-   logout("Session expired. Please login again.");
-  }
- }
-}
-
-function updateStats(){
- const counts={active:0,used:0,expired:0,blocked:0};
- keys.forEach(k=>counts[getStatus(k)]++);
-
- document.getElementById("total").textContent=keys.length;
- document.getElementById("active").textContent=counts.active;
- document.getElementById("used").textContent=counts.used;
- document.getElementById("expired").textContent=counts.expired+counts.blocked;
- document.getElementById("earningUsed").textContent=counts.used;
- document.getElementById("earnings").textContent="$"+(counts.used*EARNING_PER_KEY).toFixed(2);
-}
-
-function renderKeys(){
- const q=document.getElementById("search").value.toLowerCase();
-
- const rows=keys.filter(k=>
-  String(k.key||"").toLowerCase().includes(q)||
-  String(k.device_id||"").toLowerCase().includes(q)
- );
-
- const tbody=document.getElementById("keyRows");
-
- if(!rows.length){
-  tbody.innerHTML='<tr><td colspan="5">No matching keys found.</td></tr>';
-  return;
- }
-
- tbody.innerHTML=rows.map(k=>{
-  const status=getStatus(k);
-  const expiry=k.expires_at?
-   new Date(Number(k.expires_at)*1000).toLocaleString():"—";
-  const key=String(k.key||"");
-  const device=String(k.device_id||"—");
-
-  return `<tr>
-   <td>${escapeHTML(key)}</td>
-   <td><span class="tag ${status}">${status.toUpperCase()}</span></td>
-   <td>${escapeHTML(device)}</td>
-   <td>${escapeHTML(expiry)}</td>
-   <td>${status==="blocked"?"—":
-   `<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`}
-   </td>
-  </tr>`;
- }).join("");
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-async function generateKey(){
- const msg=document.getElementById("generateMsg");
- msg.textContent="Generating...";
-
- try{
-  const data=await request("/api/admin/generate","POST",{});
-  const key=data.key||data.data?.key;
-  if(!key)throw new Error("Backend did not return a key.");
-
-  document.getElementById("newKey").textContent=key;
-  document.getElementById("generated").style.display="block";
-  msg.textContent="Key generated successfully.";
-  await loadKeys();
-
- }catch(e){
-  msg.textContent="Generation failed: "+e.message;
- }
-}
-
-async function blockKey(encoded){
- const key=decodeURIComponent(encoded);
- if(!confirm("Block this key?"))return;
-
- try{
-  await request("/api/admin/block","POST",{key});
-  alert("Block request completed.");
-  await loadKeys();
- }catch(e){
-  alert("Block failed: "+e.message);
- }
-}
-
-async function copyKey(){
- const key=document.getElementById("newKey").textContent;
- try{
-  await navigator.clipboard.writeText(key);
-  alert("Key copied.");
- }catch(e){
-  alert("Copy failed. Please select and copy the key.");
- }
-}
-
-function logout(message){
- TOKEN="";
- keys=[];
- sessionStorage.removeItem(SESSION_KEY);
-
- document.getElementById("token").value="";
- document.getElementById("search").value="";
- document.getElementById("generated").style.display="none";
- document.getElementById("newKey").textContent="";
- document.getElementById("keyRows").innerHTML=
-  '<tr><td colspan="5">Connect to load keys.</td></tr>';
-
- showLogin(message||"Enter your admin credentials to continue.");
-}
-
-// Restore admin session after browser page refresh
-async function restoreSession(){
- const savedToken=sessionStorage.getItem(SESSION_KEY);
-
- if(!savedToken){
-  showLogin();
-  return;
- }
-
- TOKEN=savedToken;
- showDashboard();
- document.getElementById("tableMsg").textContent="Restoring admin session...";
-
- try{
-  await request("/api/admin/keys");
-  await loadKeys();
- }catch(e){
-  // Do not send the user to login for ordinary network/server errors.
-  document.getElementById("tableMsg").textContent=
-   "Session restore failed: "+e.message+
-   ". Check your connection and press REFRESH DATA.";
-
-  if(/401|403|unauthorized|invalid token/i.test(e.message)){
-   logout("Session expired. Please login again.");
-  }
- }
-
-}
-
+async function connectRotation(fromInput=true){if(fromInput)ROTATION_TOKEN=rotationToken.value.trim();if(!ROTATION_TOKEN){rotationMsg.textContent="Enter the Rotation Admin Token.";return}rotationMsg.textContent="Connecting to Link Rotation Worker...";try{let d=await rotationRequest("/api/admin/overview");if(!d.success)throw Error("Unexpected response");rotationConnected=true;sessionStorage.setItem(ROTATION_SESSION_KEY,ROTATION_TOKEN);rotationToken.value=ROTATION_TOKEN;rotationRefresh.disabled=rotationToggle.disabled=addRotationBtn.disabled=deviceRefresh.disabled=deviceSelect.disabled=deviceReset.disabled=false;rotationData=d;renderRotation(d);rotationMsg.textContent="Link Rotation server connected successfully."}catch(e){rotationConnected=false;rotationMsg.textContent="Connection failed: "+e.message+" — check Worker secret and DB binding."}}
+async function loadRotation(){if(!rotationConnected)return;try{let d=await rotationRequest("/api/admin/overview");rotationData=d;renderRotation(d);rotationMsg.textContent="Rotation data refreshed."}catch(e){rotationMsg.textContent="Refresh failed: "+e.message}}
+function renderRotation(d){let a=d.links||[],dev=d.devices||[];rTotalLinks.textContent=a.length;rActiveLinks.textContent=a.filter(x=>isTrue(x.active)).length;rDevices.textContent=dev.length;rStatus.textContent=d.enabled?"ON":"OFF";rStatus.style.color=d.enabled?"var(--green)":"var(--red)";rotationToggle.textContent=d.enabled?"TURN ROTATION OFF":"TURN ROTATION ON";rotationToggle.className=d.enabled?"danger":"success";rotationRows.innerHTML=a.length?a.map((l,i)=>`<tr><td>${i+1}</td><td class="link-url">${esc(l.url)}</td><td><span class="tag ${isTrue(l.active)?"active":"blocked"}">${isTrue(l.active)?"ACTIVE":"INACTIVE"}</span></td><td><button class="small-btn secondary" onclick="editLink('${esc(l.id)}','${encodeURIComponent(l.url)}')">EDIT</button><button class="small-btn ${isTrue(l.active)?"danger":"success"}" onclick="setLinkActive('${esc(l.id)}',${!isTrue(l.active)})">${isTrue(l.active)?"DISABLE":"ENABLE"}</button><button class="small-btn danger" onclick="deleteLink('${esc(l.id)}')">DELETE</button></td></tr>`).join(""):'<tr><td colspan="4">No links found.</td></tr>';let old=deviceSelect.value;deviceSelect.innerHTML='<option value="">Select device</option>'+dev.map(x=>`<option value="${esc(x.device_id)}">${esc(x.device_id)} — Cycle ${Number(x.cycle_id)||1}</option>`).join("");if(dev.some(x=>x.device_id===old))deviceSelect.value=old}
+async function addRotationLink(){let u=newRotationLink.value.trim();if(!u){alert("Enter a VPlink URL.");return}try{await rotationRequest("/api/admin/links","POST",{action:"add",url:u});newRotationLink.value="";await loadRotation();alert("Link added to shared rotation list.")}catch(e){alert("Add failed: "+e.message)}}
+async function editLink(id,encoded){let u=prompt("Edit VPlink URL:",decodeURIComponent(encoded));if(u===null)return;try{await rotationRequest("/api/admin/links","POST",{action:"edit",id,url:u.trim()});await loadRotation();alert("Link updated.")}catch(e){alert("Edit failed: "+e.message)}}
+async function deleteLink(id){if(!confirm("Delete this link? Existing device history will remain."))return;try{await rotationRequest("/api/admin/links","POST",{action:"delete",id});await loadRotation();alert("Link deleted.")}catch(e){alert("Delete failed: "+e.message)}}
+async function setLinkActive(id,active){try{await rotationRequest("/api/admin/links","POST",{action:"toggle",id,active});await loadRotation()}catch(e){alert("Status update failed: "+e.message)}}
+async function toggleRotation(){if(!rotationData)return;let en=!rotationData.enabled;if(!confirm((en?"Enable":"Disable")+" rotation for all devices?"))return;try{await rotationRequest("/api/admin/toggle","POST",{enabled:en});await loadRotation()}catch(e){alert("Toggle failed: "+e.message)}}
+async function loadDevices(){await loadRotation()}
+async function loadDeviceHistory(){let id=deviceSelect.value;if(!id){historyRows.innerHTML='<tr><td colspan="3">Select a device.</td></tr>';return}historyRows.innerHTML='<tr><td colspan="3">Loading...</td></tr>';try{let d=await rotationRequest("/api/admin/history?device_id="+encodeURIComponent(id)),a=d.history||[];historyRows.innerHTML=a.length?a.map(x=>`<tr><td>${x.cycle_id}</td><td class="link-url">${esc(x.url)}</td><td>${new Date(Number(x.issued_at)).toLocaleString()}</td></tr>`).join(""):'<tr><td colspan="3">No history for this device.</td></tr>'}catch(e){historyRows.innerHTML=`<tr><td colspan="3">${esc(e.message)}</td></tr>`}}
+async function resetSelectedDevice(){let id=deviceSelect.value;if(!id){alert("Select a device first.");return}if(!confirm("Reset this device sequence and delete its history?"))return;try{await rotationRequest("/api/admin/reset-device","POST",{device_id:id});await loadRotation();historyRows.innerHTML='<tr><td colspan="3">Device history reset.</td></tr>';alert("Device reset.")}catch(e){alert("Reset failed: "+e.message)}}
+function logout(m){TOKEN=ROTATION_TOKEN="";keys=[];rotationConnected=false;sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(ROTATION_SESSION_KEY);token.value=rotationToken.value=search.value="";generated.style.display="none";newKey.textContent="";keyRows.innerHTML='<tr><td colspan="5">Connect to load keys.</td></tr>';[rotationRefresh,rotationToggle,addRotationBtn,deviceRefresh,deviceSelect,deviceReset].forEach(x=>x.disabled=true);showLogin(m||"Enter your admin credentials to continue.")}
+async function restoreSession(){let t=sessionStorage.getItem(SESSION_KEY);if(!t){showLogin();return}TOKEN=t;showDashboard();tableMsg.textContent="Restoring admin session...";try{await request("/api/admin/keys");await loadKeys();let rt=sessionStorage.getItem(ROTATION_SESSION_KEY);if(rt){ROTATION_TOKEN=rt;rotationToken.value=rt;await connectRotation(false)}}catch(e){tableMsg.textContent="Session restore failed: "+e.message+". Check connection and refresh.";if(/401|403|unauthorized|invalid token/i.test(e.message))logout("Session expired. Please login again.")}}
 document.addEventListener("DOMContentLoaded",restoreSession);
 </script>
-
-</body>
-</html>
+</body></html>
