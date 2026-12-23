@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080D19">
+<title>VIROX SENSI PRO - Admin</title>
+<style>
+:root{
+ --bg:#080D19;--panel:#101A2D;--line:#223451;
+ --blue:#287BFF;--cyan:#46C8FF;--text:#F3F7FF;
+ --muted:#91A3C2;--green:#22C58B;--red:#FF5368;
+ --yellow:#F4B942;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#0B1222;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.status{font-size:12px;color:var(--yellow)}
+main{max-width:1150px;margin:auto;padding:25px 16px}
+h2{font-size:22px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-top:18px}
+input{width:100%;padding:14px;margin-top:9px;border-radius:9px;border:1px solid var(--line);background:#091326;color:white;font-size:14px;outline:none}
+input:focus{border-color:var(--blue)}
+button{border:0;border-radius:9px;padding:13px 17px;background:var(--blue);color:white;font-weight:800;cursor:pointer;font-size:13px;margin-top:12px}
+button.secondary{background:#203451}
+button.danger{background:#A92E43}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:10px}
+.blue{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{flex:1}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;margin-top:12px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);font-weight:600}
+td{color:#E2EBFA}
+.tag{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
+.tag.active{background:#123C35;color:#50E0B0}
+.tag.used{background:#17365E;color:#72B8FF}
+.tag.expired{background:#49391B;color:#FFD16B}
+.tag.blocked{background:#4B202B;color:#FF8291}
+.message{font-size:12px;color:var(--muted);margin-top:10px}
+#dashboard{display:none}
+#generated{display:none;background:#091326;border:1px dashed var(--cyan);padding:15px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}
+#generated strong{color:var(--cyan);font-size:17px}
+.earnings{background:linear-gradient(135deg,#102D36,#101A2D 65%);border:1px solid #236052;border-radius:15px;padding:21px;margin-top:18px}
+.earnings-label{color:#A6C9C0;font-size:12px;letter-spacing:1px}
+.earnings-amount{color:var(--green);font-size:35px;font-weight:900;margin:10px 0}
+.earning-details{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.earning-details div{font-size:13px;color:var(--muted)}
+.earning-details strong{display:block;color:white;margin-top:6px}
+@media(max-width:650px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ header{padding:17px}
+ main{padding:18px 12px}
+ .earnings-amount{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">VIROX <span>SENSI PRO</span></div>
+ <div class="status" id="status">● DISCONNECTED</div>
+</header>
+
+<main>
+<h2>Admin Dashboard</h2>
+<div class="sub">Secure Key Management System</div>
+
+<section class="card" id="login">
+<h3>Admin Authentication</h3>
+<div class="sub">Connect to your VIROX backend</div>
+<input id="api" value="https://virox-key-backend.ayashsirimusic09.workers.dev" placeholder="Backend URL">
+<input id="token" type="password" placeholder="Enter Admin Token">
+<button id="connectBtn" onclick="connect()">CONNECT DASHBOARD</button>
+<div class="message" id="loginMsg">Your token is used for this page session only.</div>
+</section>
+
+<section id="dashboard">
+
+<div class="grid">
+<div class="stat"><small>TOTAL KEYS</small><strong class="blue" id="total">0</strong></div>
+<div class="stat"><small>ACTIVE KEYS</small><strong class="green" id="active">0</strong></div>
+<div class="stat"><small>USED KEYS</small><strong class="blue" id="used">0</strong></div>
+<div class="stat"><small>EXPIRED / BLOCKED</small><strong class="red" id="expired">0</strong></div>
+</div>
+
+<div class="earnings">
+<div class="earnings-label">TOTAL VIROX EARNINGS</div>
+<div class="earnings-amount" id="earnings">$0.00</div>
+<div class="earning-details">
+<div>SUCCESSFULLY USED KEYS<strong id="earningUsed">0</strong></div>
+<div>EARNING PER KEY<strong>$0.01</strong></div>
+<div>100 USED KEYS<strong>$1.00</strong></div>
+</div>
+<div class="message">Earnings are calculated from unique successfully used keys.</div>
+</div>
+
+<div class="card">
+<h3>Generate New Key</h3>
+<div class="sub">Create an access key from your backend</div>
+<div class="actions">
+<button onclick="generateKey()">+ GENERATE NEW KEY</button>
+<button class="secondary" onclick="loadKeys()">REFRESH DATA</button>
+</div>
+<div id="generated">
+<div class="sub">GENERATED ACCESS KEY</div>
+<strong id="newKey"></strong><br>
+<button class="secondary" onclick="copyKey()">COPY KEY</button>
+</div>
+<div class="message" id="generateMsg"></div>
+</div>
+
+<div class="card">
+<h3>Key Management</h3>
+<div class="sub">View and manage generated access keys</div>
+<input id="search" placeholder="Search key or device ID..." oninput="renderKeys()">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ACCESS KEY</th>
+<th>STATUS</th>
+<th>DEVICE ID</th>
+<th>EXPIRY</th>
+<th>ACTION</th>
+</tr>
+</thead>
+<tbody id="keyRows">
+<tr><td colspan="5">Connect to load keys.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="message" id="tableMsg"></div>
+</div>
+
+<div class="card">
+<div class="actions">
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</div>
+</div>
+
+</section>
+</main>
+
+<script>
+let BASE="";
+let TOKEN="";
+let keys=[];
+const EARNING_PER_KEY=0.01;
+
+function setStatus(text,color){
+const el=document.getElementById("status");
+el.textContent="● "+text;
+el.style.color=color;
+}
+
+async function request(path,method="GET",body){
+const response=await fetch(BASE+path,{
+method,
+headers:{
+"Authorization":"Bearer "+TOKEN,
+"Content-Type":"application/json"
+},
+...(body!==undefined?{body:JSON.stringify(body)}:{})
+});
+let data={};
+try{data=await response.json()}catch(e){}
+if(!response.ok)throw new Error(data.error||data.message||"Request failed ("+response.status+")");
+return data;
+}
+
+async function connect(){
+const btn=document.getElementById("connectBtn");
+BASE=document.getElementById("api").value.trim().replace(/\/+$/,"");
+TOKEN=document.getElementById("token").value.trim();
+if(!BASE||!TOKEN){
+document.getElementById("loginMsg").textContent="Enter backend URL and Admin Token.";
+return;
+}
+btn.disabled=true;
+document.getElementById("loginMsg").textContent="Connecting...";
+try{
+await request("/api/admin/keys");
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+setStatus("CONNECTED","#22C58B");
+await loadKeys();
+}catch(e){
+document.getElementById("loginMsg").textContent="Connection failed: "+e.message;
+setStatus("CONNECTION FAILED","#FF5368");
+}finally{btn.disabled=false}
+}
+
+function isTrue(value){
+return value===true||value===1||value==="1";
+}
+
+function getStatus(k){
+if(isTrue(k.blocked))return "blocked";
+if(isTrue(k.used))return "used";
+if(k.expires_at&&Number(k.expires_at)*1000<Date.now())return "expired";
+return "active";
+}
+
+async function loadKeys(){
+const msg=document.getElementById("tableMsg");
+msg.textContent="Loading keys...";
+try{
+const data=await request("/api/admin/keys");
+keys=Array.isArray(data)?data:(data.keys||data.data||[]);
+if(!Array.isArray(keys))throw new Error("Unexpected keys response.");
+updateStats();
+renderKeys();
+msg.textContent="Data refreshed successfully.";
+}catch(e){msg.textContent="Could not load keys: "+e.message}
+}
+
+function updateStats(){
+const counts={active:0,used:0,expired:0,blocked:0};
+keys.forEach(k=>counts[getStatus(k)]++);
+const totalUsed=counts.used;
+const totalEarnings=totalUsed*EARNING_PER_KEY;
+
+document.getElementById("total").textContent=keys.length;
+document.getElementById("active").textContent=counts.active;
+document.getElementById("used").textContent=totalUsed;
+document.getElementById("expired").textContent=counts.expired+counts.blocked;
+document.getElementById("earningUsed").textContent=totalUsed;
+document.getElementById("earnings").textContent="$"+totalEarnings.toFixed(2);
+}
+
+function renderKeys(){
+const q=document.getElementById("search").value.toLowerCase();
+const rows=keys.filter(k=>
+String(k.key||"").toLowerCase().includes(q)||
+String(k.device_id||"").toLowerCase().includes(q)
+);
+const tbody=document.getElementById("keyRows");
+if(!rows.length){
+tbody.innerHTML='<tr><td colspan="5">No matching keys found.</td></tr>';
+return;
+}
+tbody.innerHTML=rows.map(k=>{
+const status=getStatus(k);
+const expiry=k.expires_at?
+new Date(Number(k.expires_at)*1000).toLocaleString():"—";
+const key=String(k.key||"");
+const device=String(k.device_id||"—");
+return `<tr>
+<td>${escapeHTML(key)}</td>
+<td><span class="tag ${status}">${status.toUpperCase()}</span></td>
+<td>${escapeHTML(device)}</td>
+<td>${escapeHTML(expiry)}</td>
+<td>${status==="blocked"?"—":
+`<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`}
+</td>
+</tr>`;
+}).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function generateKey(){
+const msg=document.getElementById("generateMsg");
+msg.textContent="Generating...";
+try{
+const data=await request("/api/admin/generate","POST",{});
+const key=data.key||data.data?.key;
+if(!key)throw new Error("Backend did not return a key.");
+document.getElementById("newKey").textContent=key;
+document.getElementById("generated").style.display="block";
+msg.textContent="Key generated successfully.";
+await loadKeys();
+}catch(e){msg.textContent="Generation failed: "+e.message}
+}
+
+async function blockKey(encoded){
+const key=decodeURIComponent(encoded);
+if(!confirm("Block this key?"))return;
+try{
+await request("/api/admin/block","POST",{key});
+alert("Block request completed.");
+await loadKeys();
+}catch(e){alert("Block failed: "+e.message)}
+}
+
+async function copyKey(){
+const key=document.getElementById("newKey").textContent;
+try{
+await navigator.clipboard.writeText(key);
+alert("Key copied.");
+}catch(e){alert("Copy failed. Please select and copy the key.")}
+}
+
+function logout(){
+TOKEN="";
+keys=[];
+document.getElementById("token").value="";
+document.getElementById("dashboard").style.display="none";
+document.getElementById("login").style.display="block";
+document.getElementById("generated").style.display="none";
+setStatus("DISCONNECTED","#F4B942");
+}
+</script>
+</body>
+</html>
