@@ -78,7 +78,7 @@ td{color:#E2EBFA}
 .apk-secret-toggle{margin:0;padding:7px 15px;min-width:76px;border-radius:8px;background:linear-gradient(110deg,#1B3150,#24486D);border:1px solid #3A628D;color:#C8E9FF;font-size:10px;letter-spacing:.8px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .apk-secret-toggle:active{transform:scale(.97)}
 .secret-note{padding:10px 12px;border:1px solid rgba(70,200,255,.14);background:rgba(13,35,59,.62);border-radius:10px;color:#9FB5D2;font-size:11px;line-height:1.6;margin-top:10px}
-#linkManagerPanel,#apkStorePanel{border-color:#2A4A70;background:linear-gradient(145deg,rgba(17,31,53,.98),rgba(12,23,41,.98));box-shadow:0 12px 34px rgba(0,0,0,.18)}
+#linkManagerPanel,#apkStorePanel,#verificationPanel{border-color:#2A4A70;background:linear-gradient(145deg,rgba(17,31,53,.98),rgba(12,23,41,.98));box-shadow:0 12px 34px rgba(0,0,0,.18)}
 .logout-card{border-color:#344B6B;background:linear-gradient(120deg,#111F35,#0C1729);padding:14px}
 .logout-card button{width:100%;margin:0;min-height:45px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:9999;min-width:220px;max-width:calc(100vw - 30px);padding:13px 18px;border:1px solid #31577E;border-radius:13px;background:rgba(10,23,43,.97);box-shadow:0 12px 35px rgba(0,0,0,.48);color:#EAF6FF;font-size:12px;font-weight:700;text-align:center;transition:opacity .25s ease,transform .25s ease}
@@ -165,26 +165,64 @@ td{color:#E2EBFA}
   <div class="message" id="generateMsg"></div>
  </div>
 
+ <!-- VERIFICATION LINK MANAGER -->
+ <div class="card" id="verificationPanel">
+  <h3>VERIFICATION LINK MANAGER</h3>
+  <div class="sub">Create and manage one-time verification links.</div>
+
+  <div class="grid">
+   <div class="stat"><small>TOTAL LINKS</small><strong class="blue" id="vTotal">0</strong></div>
+   <div class="stat"><small>AVAILABLE</small><strong class="green" id="vAvailable">0</strong></div>
+   <div class="stat"><small>USED</small><strong class="red" id="vUsed">0</strong></div>
+   <div class="stat"><small>NEXT REFRESH</small><strong class="blue" id="vNext" style="font-size:15px">—</strong></div>
+  </div>
+
+  <div class="actions">
+   <button onclick="createVerificationLink()">+ CREATE NEW LINK</button>
+   <button class="danger" onclick="refreshVerificationLink()">REFRESH LINK</button>
+   <button class="secondary" onclick="loadVerificationLinks()">REFRESH DATA</button>
+  </div>
+
+  <div id="verificationGenerated" style="display:none;background:#091326;border:1px dashed var(--cyan);padding:15px;border-radius:10px;margin-top:15px">
+   <div class="sub">GENERATED VERIFICATION URL</div>
+   <strong id="verificationUrl" style="display:block;color:var(--cyan);overflow-wrap:anywhere;margin-top:10px"></strong>
+   <button class="success" onclick="copyVerificationUrl()">COPY URL FOR VPLINK</button>
+  </div>
+
+  <div class="message" id="verificationMsg">Connect dashboard to load verification links.</div>
+
+  <h3 style="margin-top:24px">Verification Link History</h3>
+  <div class="table-wrap">
+   <table style="min-width:750px">
+    <thead>
+     <tr>
+      <th>STATUS</th>
+      <th>CREATED AT</th>
+      <th>USED AT</th>
+      <th>EXPIRES AT</th>
+      <th>URL</th>
+     </tr>
+    </thead>
+    <tbody id="verificationRows">
+     <tr><td colspan="5">Connect dashboard to load links.</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="secret-note">
+   Each verification link can reveal only one key. Link validity: 12 hours.
+   Access key validity: 3 minutes.
+  </div>
+ </div>
+
  <div class="card">
   <h3>Key Management</h3>
   <div class="sub">View and manage generated access keys</div>
   <input id="search" placeholder="Search key or device ID..." oninput="renderKeys()">
   <div class="table-wrap">
    <table style="min-width:850px">
-    <thead>
-     <tr>
-      <th>ACCESS KEY</th>
-      <th>LOGIN STATUS</th>
-      <th>APK STATUS</th>
-      <th>DEVICE ID</th>
-      <th>LOGIN EXPIRY</th>
-      <th>APK EXPIRY</th>
-      <th>ACTION</th>
-     </tr>
-    </thead>
-    <tbody id="keyRows">
-     <tr><td colspan="7">Connect to load keys.</td></tr>
-    </tbody>
+    <thead><tr><th>ACCESS KEY</th><th>LOGIN STATUS</th><th>APK STATUS</th><th>DEVICE ID</th><th>LOGIN EXPIRY</th><th>APK EXPIRY</th><th>ACTION</th></tr></thead>
+    <tbody id="keyRows"><tr><td colspan="7">Connect to load keys.</td></tr></tbody>
    </table>
   </div>
   <div class="message" id="tableMsg"></div>
@@ -200,7 +238,7 @@ td{color:#E2EBFA}
     <input id="linkManagerToken" type="password" autocomplete="off" placeholder="Paste Link Manager Worker token">
     <button type="button" class="secret-toggle" onclick="toggleSecret('linkManagerToken',this)">SHOW</button>
    </div>
-   <div class="secret-note"><strong>Separate Worker Secret.</strong> This token is only for virox-link-manager. It is different from Key Backend and Rotation tokens.</div>
+   <div class="secret-note"><strong>Separate Worker Secret.</strong> This token is only for virox-link-manager.</div>
   </div>
   <div class="actions">
    <button onclick="connectLinkManager()">CONNECT / LOAD LINKS</button>
@@ -228,7 +266,7 @@ td{color:#E2EBFA}
    <div class="apk-secret-tools">
     <button type="button" class="apk-secret-toggle" onclick="toggleSecret('apkStoreToken',this)">SHOW</button>
    </div>
-   <div class="secret-note"><strong>SEPARATE WORKER SECRET</strong><br>This token is used only for the <strong>virox-apk-api</strong> Worker. It is different from your Key Backend, Link Manager and Rotation tokens. For security, it stays in memory only and is never saved in browser storage.</div>
+   <div class="secret-note"><strong>SEPARATE WORKER SECRET</strong><br>This token is used only for the virox-apk-api Worker.</div>
   </div>
   <div class="actions">
    <button onclick="connectApkStore()">CONNECT / LOAD APKS</button>
@@ -319,781 +357,4 @@ APK_STORE_BASE="https://virox-apk-api.ayashsirimusic09.workers.dev";
 
 const SESSION_KEY="virox_admin_session",
 ROTATION_SESSION_KEY="virox_rotation_admin_session",
-LINK_MANAGER_SESSION_KEY="virox_link_manager_admin_session",
-EARNING_PER_KEY=.01;
-
-let TOKEN="",ROTATION_TOKEN="",LINK_MANAGER_TOKEN="",APK_STORE_TOKEN="",
-keys=[],rotationData=null,rotationConnected=false,
-linkManagerConnected=false,apkStoreConnected=false,
-apkApps=[],editingApkId=null;
-
-const $=id=>document.getElementById(id);
-
-function togglePassword(){
- let x=$("token"),b=document.querySelector(".show-password");
- x.type=x.type==="password"?"text":"password";
- b.textContent=x.type==="password"?"SHOW":"HIDE";
-}
-
-function toggleSecret(id,b){
- let f=$(id);
- f.type=f.type==="password"?"text":"password";
- b.textContent=f.type==="password"?"SHOW":"HIDE";
-}
-
-let toastTimer;
-
-function showToast(m,t="success"){
- let b=$("toast");
- b.textContent=m;
- b.className=t;
- void b.offsetWidth;
- b.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>b.classList.remove("show"),2600);
-}
-
-function setStatus(t,c){
- $("status").textContent="● "+t;
- $("status").style.color=c;
-}
-
-function showDashboard(){
- $("login").style.display="none";
- $("dashboard").style.display="block";
- setStatus("CONNECTED","#22C58B");
-}
-
-function showLogin(m){
- $("dashboard").style.display="none";
- $("login").style.display="block";
- if(m)$("loginMsg").textContent=m;
- setStatus("DISCONNECTED","#F4B942");
-}
-
-async function request(path,method="GET",body){
- let r=await fetch(BASE+path,{
-  method,
-  headers:{
-   Authorization:"Bearer "+TOKEN,
-   "Content-Type":"application/json"
-  },
-  ...(body!==undefined?{body:JSON.stringify(body)}:{})
- });
- let d={};
- try{d=await r.json()}catch(e){}
- if(!r.ok)throw Error(d.error||d.message||"Request failed ("+r.status+")");
- return d;
-}
-
-async function rotationRequest(path,method="GET",body){
- let r=await fetch(ROTATION_BASE+path,{
-  method,
-  headers:{
-   Authorization:"Bearer "+ROTATION_TOKEN,
-   "Content-Type":"application/json"
-  },
-  ...(body!==undefined?{body:JSON.stringify(body)}:{})
- });
- let d={};
- try{d=await r.json()}catch(e){}
- if(!r.ok)throw Error(d.error||d.message||"Rotation request failed ("+r.status+")");
- return d;
-}
-
-async function linkManagerRequest(path,method="GET",body){
- let r=await fetch(LINK_MANAGER_BASE+path,{
-  method,
-  headers:{
-   Authorization:"Bearer "+LINK_MANAGER_TOKEN,
-   "Content-Type":"application/json"
-  },
-  ...(body!==undefined?{body:JSON.stringify(body)}:{})
- });
- let d={};
- try{d=await r.json()}catch(e){}
- if(!r.ok||d.success===false)
-  throw Error(d.error||d.message||"Link Manager request failed ("+r.status+")");
- return d;
-}
-
-async function apkStoreRequest(path,method="GET",body){
- let r=await fetch(APK_STORE_BASE+path,{
-  method,
-  headers:{
-   Authorization:"Bearer "+APK_STORE_TOKEN,
-   "Content-Type":"application/json"
-  },
-  ...(body!==undefined?{body:JSON.stringify(body)}:{})
- });
- let d={};
- try{d=await r.json()}catch(e){}
- if(!r.ok||d.success===false)
-  throw Error(d.error||d.message||"APK Store request failed ("+r.status+")");
- return d;
-}
-
-function fillManagedLinks(l={}){
- $("lmTelegram").value=l.telegram_url||"";
- $("lmGetKey").value=l.get_key_url||"";
- $("lmApk").value=l.apk_url||"";
- $("lmHowTo").value=l.how_to_get_key_url||"";
-}
-
-async function connectLinkManager(fromInput=true){
- if(fromInput)LINK_MANAGER_TOKEN=$("linkManagerToken").value.trim();
- if(!LINK_MANAGER_TOKEN){
-  $("linkManagerMsg").textContent="Enter the Link Manager Admin Token.";
-  return;
- }
- try{
-  let d=await linkManagerRequest("/api/admin/links");
-  if(!d.links)throw Error("Worker response did not contain links data");
-  linkManagerConnected=true;
-  sessionStorage.setItem(LINK_MANAGER_SESSION_KEY,LINK_MANAGER_TOKEN);
-  fillManagedLinks(d.links);
-  $("linkManagerRefresh").disabled=$("saveManagedLinksBtn").disabled=false;
-  $("linkManagerMsg").textContent="Connected. Current login page links loaded successfully.";
-  showToast("LINK MANAGER CONNECTED");
- }catch(e){
-  linkManagerConnected=false;
-  $("linkManagerRefresh").disabled=$("saveManagedLinksBtn").disabled=true;
-  $("linkManagerMsg").textContent="Connection failed: "+e.message;
-  showToast("LINK MANAGER CONNECTION FAILED","error");
- }
-}
-
-async function loadManagedLinks(){
- if(!linkManagerConnected)return;
- try{
-  let d=await linkManagerRequest("/api/admin/links");
-  fillManagedLinks(d.links||{});
-  $("linkManagerMsg").textContent="Links refreshed successfully.";
- }catch(e){
-  $("linkManagerMsg").textContent="Refresh failed: "+e.message;
- }
-}
-
-async function saveManagedLinks(){
- let body={
-  telegram_url:$("lmTelegram").value.trim(),
-  get_key_url:$("lmGetKey").value.trim(),
-  apk_url:$("lmApk").value.trim(),
-  how_to_get_key_url:$("lmHowTo").value.trim()
- };
- if(Object.values(body).some(v=>v&&!/^https:\/\/.+/i.test(v))){
-  $("linkManagerMsg").textContent="All links must start with https://";
-  return;
- }
- try{
-  let d=await linkManagerRequest("/api/admin/links","PUT",body);
-  if(d.links)fillManagedLinks(d.links);
-  $("linkManagerMsg").textContent="Login page links saved successfully.";
-  showToast("LOGIN PAGE LINKS SAVED");
- }catch(e){
-  $("linkManagerMsg").textContent="Save failed: "+e.message;
- }
-}
-
-async function connect(){
- let b=$("connectBtn"),v=$("token").value.trim();
- if(!v){
-  $("loginMsg").textContent="Enter Admin Token.";
-  return;
- }
- TOKEN=v;
- b.disabled=true;
- b.textContent="CONNECTING...";
- try{
-  await request("/api/admin/keys");
-  sessionStorage.setItem(SESSION_KEY,TOKEN);
-  showDashboard();
-  await loadKeys();
-
-  let rt=sessionStorage.getItem(ROTATION_SESSION_KEY);
-  if(rt){
-   ROTATION_TOKEN=rt;
-   $("rotationToken").value=rt;
-   connectRotation(false);
-  }
-
-  let lt=sessionStorage.getItem(LINK_MANAGER_SESSION_KEY);
-  if(lt){
-   LINK_MANAGER_TOKEN=lt;
-   connectLinkManager(false);
-  }
- }catch(e){
-  TOKEN="";
-  sessionStorage.removeItem(SESSION_KEY);
-  $("loginMsg").textContent="Connection failed: "+e.message;
-  setStatus("CONNECTION FAILED","#FF5368");
- }finally{
-  b.disabled=false;
-  b.textContent="CONNECT DASHBOARD →";
- }
-}
-
-/* KEY STATUS SYSTEM */
-
-function isTrue(v){
- return v===true || v===1 || v==="1";
-}
-
-function getLoginStatus(k){
- if(isTrue(k.blocked))return "blocked";
- if(isTrue(k.used))return "used";
-
- const expiry=Number(k.expires_at||0);
- if(!expiry || expiry*1000<=Date.now())return "expired";
-
- return "active";
-}
-
-function getApkStatus(k){
- if(isTrue(k.blocked))return "blocked";
-
- const expiry=Number(k.apk_expires_at||0);
- if(!expiry || expiry*1000<=Date.now())return "expired";
-
- return "active";
-}
-
-function formatExpiry(value){
- const timestamp=Number(value||0);
- if(!timestamp)return "—";
- return new Date(timestamp*1000).toLocaleString();
-}
-
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-async function loadKeys(){
- try{
-  let d=await request("/api/admin/keys");
-  keys=Array.isArray(d)?d:(d.keys||d.data||[]);
-  if(!Array.isArray(keys))throw Error("Unexpected keys response");
-  updateStats();
-  renderKeys();
-  $("tableMsg").textContent="Data refreshed successfully.";
- }catch(e){
-  $("tableMsg").textContent="Could not load keys: "+e.message;
-  if(/401|403|unauthorized|invalid token/i.test(e.message))
-   logout("Session expired. Please login again.");
- }
-}
-
-function updateStats(){
- let apkActive=0,loginActive=0,apkExpired=0,blocked=0;
-
- keys.forEach(k=>{
-  const login=getLoginStatus(k),apk=getApkStatus(k);
-  if(login==="active")loginActive++;
-  if(apk==="active")apkActive++;
-  if(apk==="expired")apkExpired++;
-  if(isTrue(k.blocked))blocked++;
- });
-
- $("total").textContent=keys.length;
- $("active").textContent=apkActive;
- $("used").textContent=loginActive;
- $("expired").textContent=apkExpired+blocked;
-
- const usedCount=keys.filter(k=>isTrue(k.used)).length;
- $("earningUsed").textContent=usedCount;
- $("earnings").textContent="$"+(usedCount*EARNING_PER_KEY).toFixed(2);
-}
-
-function renderKeys(){
- const q=$("search").value.toLowerCase();
-
- const filtered=keys.filter(k=>
-  String(k.key||"").toLowerCase().includes(q) ||
-  String(k.device_id||"").toLowerCase().includes(q)
- );
-
- $("keyRows").innerHTML=filtered.length
- ? filtered.map(k=>{
-    const login=getLoginStatus(k);
-    const apk=getApkStatus(k);
-    const key=String(k.key||"");
-
-    return `
-    <tr>
-     <td>${esc(key)}</td>
-     <td><span class="tag ${login}">${login.toUpperCase()}</span></td>
-     <td><span class="tag ${apk}">${apk.toUpperCase()}</span></td>
-     <td>${esc(k.device_id||"—")}</td>
-     <td>${esc(formatExpiry(k.expires_at))}</td>
-     <td>${esc(formatExpiry(k.apk_expires_at))}</td>
-     <td>
-      ${isTrue(k.blocked)
-       ? "BLOCKED"
-       : `<button class="danger" onclick="blockKey('${encodeURIComponent(key)}')">BLOCK</button>`
-      }
-     </td>
-    </tr>`;
-   }).join("")
- : '<tr><td colspan="7">No matching keys found.</td></tr>';
-}
-
-async function generateKey(){
- try{
-  let d=await request("/api/admin/generate","POST",{});
-  let k=d.key||d.data?.key;
-
-  if(!k)throw Error("Backend did not return a key");
-
-  $("newKey").textContent=k;
-  $("generated").style.display="block";
-
-  const loginExpiry=formatExpiry(d.expires_at);
-  const apkExpiry=formatExpiry(d.apk_expires_at);
-
-  $("generateMsg").innerHTML=
-   "KEY GENERATED SUCCESSFULLY<br>"+
-   "Login validity: 1 Minute<br>"+
-   "APK validity: 20 Minutes<br>"+
-   "Login expires: "+esc(loginExpiry)+"<br>"+
-   "APK expires: "+esc(apkExpiry);
-
-  await loadKeys();
-  showToast("NEW VIROX KEY GENERATED");
- }catch(e){
-  $("generateMsg").textContent="Generation failed: "+e.message;
- }
-}
-
-async function blockKey(x){
- let key=decodeURIComponent(x);
- if(!confirm("Block this key?"))return;
- try{
-  await request("/api/admin/block","POST",{key});
-  await loadKeys();
-  showToast("KEY BLOCKED");
- }catch(e){
-  alert("Block failed: "+e.message);
- }
-}
-
-async function copyKey(){
- try{
-  await navigator.clipboard.writeText($("newKey").textContent);
-  showToast("KEY COPIED");
- }catch(e){
-  alert("Copy failed. Please select and copy the key.");
- }
-}
-
-/* LINK ROTATION MANAGEMENT */
-
-async function connectRotation(fromInput=true){
- if(fromInput)ROTATION_TOKEN=$("rotationToken").value.trim();
- if(!ROTATION_TOKEN){
-  $("rotationMsg").textContent="Enter the Rotation Admin Token.";
-  return;
- }
- try{
-  let d=await rotationRequest("/api/admin/overview");
-  if(!d.success)throw Error("Unexpected response");
-  rotationConnected=true;
-  sessionStorage.setItem(ROTATION_SESSION_KEY,ROTATION_TOKEN);
-  $("rotationRefresh").disabled=$("rotationToggle").disabled=$("addRotationBtn").disabled=$("deviceRefresh").disabled=$("deviceSelect").disabled=$("deviceReset").disabled=false;
-  rotationData=d;
-  renderRotation(d);
-  $("rotationMsg").textContent="Link Rotation server connected successfully.";
- }catch(e){
-  rotationConnected=false;
-  $("rotationMsg").textContent="Connection failed: "+e.message;
- }
-}
-
-async function loadRotation(){
- if(!rotationConnected)return;
- try{
-  let d=await rotationRequest("/api/admin/overview");
-  rotationData=d;
-  renderRotation(d);
-  $("rotationMsg").textContent="Rotation data refreshed.";
- }catch(e){
-  $("rotationMsg").textContent="Refresh failed: "+e.message;
- }
-}
-
-function renderRotation(d){
- let a=d.links||[],dev=d.devices||[];
-
- $("rTotalLinks").textContent=a.length;
- $("rActiveLinks").textContent=a.filter(x=>isTrue(x.active)).length;
- $("rDevices").textContent=dev.length;
- $("rStatus").textContent=d.enabled?"ON":"OFF";
- $("rStatus").style.color=d.enabled?"var(--green)":"var(--red)";
- $("rotationToggle").textContent=d.enabled?"TURN ROTATION OFF":"TURN ROTATION ON";
- $("rotationToggle").className=d.enabled?"danger":"success";
-
- $("rotationRows").innerHTML=a.length?a.map((l,i)=>`
- <tr>
-  <td>${i+1}</td>
-  <td class="link-url">${esc(l.url)}</td>
-  <td>${isTrue(l.active)?"ACTIVE":"INACTIVE"}</td>
-  <td>
-   <button class="small-btn secondary" onclick="editLink('${esc(l.id)}','${encodeURIComponent(l.url)}')">EDIT</button>
-   <button class="small-btn ${isTrue(l.active)?"danger":"success"}" onclick="setLinkActive('${esc(l.id)}',${!isTrue(l.active)})">${isTrue(l.active)?"DISABLE":"ENABLE"}</button>
-   <button class="small-btn danger" onclick="deleteLink('${esc(l.id)}')">DELETE</button>
-  </td>
- </tr>`).join(""):'<tr><td colspan="4">No links found.</td></tr>';
-
- let old=$("deviceSelect").value;
- $("deviceSelect").innerHTML='<option value="">Select device</option>'+
- dev.map(x=>`<option value="${esc(x.device_id)}">${esc(x.device_id)} — Cycle ${Number(x.cycle_id)||1}</option>`).join("");
-
- if(dev.some(x=>x.device_id===old))$("deviceSelect").value=old;
-}
-
-async function addRotationLink(){
- let u=$("newRotationLink").value.trim();
- if(!/^https:\/\//i.test(u)){
-  alert("Enter a valid HTTPS VPlink URL.");
-  return;
- }
- try{
-  await rotationRequest("/api/admin/links","POST",{action:"add",url:u});
-  $("newRotationLink").value="";
-  await loadRotation();
- }catch(e){
-  alert("Add failed: "+e.message);
- }
-}
-
-async function editLink(id,encoded){
- let u=prompt("Edit VPlink URL:",decodeURIComponent(encoded));
- if(u===null)return;
- try{
-  await rotationRequest("/api/admin/links","POST",{action:"edit",id,url:u.trim()});
-  await loadRotation();
- }catch(e){
-  alert("Edit failed: "+e.message);
- }
-}
-
-async function deleteLink(id){
- if(!confirm("Delete this link? Existing device history will remain."))return;
- try{
-  await rotationRequest("/api/admin/links","POST",{action:"delete",id});
-  await loadRotation();
- }catch(e){
-  alert("Delete failed: "+e.message);
- }
-}
-
-async function setLinkActive(id,active){
- try{
-  await rotationRequest("/api/admin/links","POST",{action:"toggle",id,active});
-  await loadRotation();
- }catch(e){
-  alert("Status update failed: "+e.message);
- }
-}
-
-async function toggleRotation(){
- if(!rotationData)return;
- let en=!rotationData.enabled;
- if(!confirm((en?"Enable":"Disable")+" rotation for all devices?"))return;
- try{
-  await rotationRequest("/api/admin/toggle","POST",{enabled:en});
-  await loadRotation();
- }catch(e){
-  alert("Toggle failed: "+e.message);
- }
-}
-
-async function loadDevices(){
- await loadRotation();
-}
-
-async function loadDeviceHistory(){
- let id=$("deviceSelect").value;
- if(!id){
-  $("historyRows").innerHTML='<tr><td colspan="3">Select a device.</td></tr>';
-  return;
- }
- try{
-  let d=await rotationRequest("/api/admin/history?device_id="+encodeURIComponent(id));
-  let a=d.history||[];
-  $("historyRows").innerHTML=a.length?a.map(x=>`
-   <tr>
-    <td>${x.cycle_id}</td>
-    <td>${esc(x.url)}</td>
-    <td>${new Date(Number(x.issued_at)).toLocaleString()}</td>
-   </tr>`).join(""):'<tr><td colspan="3">No history for this device.</td></tr>';
- }catch(e){
-  $("historyRows").innerHTML=`<tr><td colspan="3">${esc(e.message)}</td></tr>`;
- }
-}
-
-async function resetSelectedDevice(){
- let id=$("deviceSelect").value;
- if(!id||!confirm("Reset this device sequence and delete its history?"))return;
- try{
-  await rotationRequest("/api/admin/reset-device","POST",{device_id:id});
-  await loadRotation();
-  $("historyRows").innerHTML='<tr><td colspan="3">Device history reset.</td></tr>';
- }catch(e){
-  alert("Reset failed: "+e.message);
- }
-}
-
-/* APK STORE MANAGEMENT */
-
-async function connectApkStore(){
- APK_STORE_TOKEN=$("apkStoreToken").value.trim();
- if(!APK_STORE_TOKEN){
-  $("apkStoreMsg").textContent="Enter APK_STORE_ADMIN_TOKEN.";
-  return;
- }
- $("apkStoreMsg").textContent="Connecting to APK Store Worker...";
- try{
-  await loadApkApps(true);
-  apkStoreConnected=true;
-  $("apkRefresh").disabled=$("apkSaveBtn").disabled=false;
-  $("apkStoreMsg").textContent="APK Store connected. Apps loaded successfully.";
-  showToast("APK STORE CONNECTED");
- }catch(e){
-  apkStoreConnected=false;
-  APK_STORE_TOKEN="";
-  $("apkRefresh").disabled=$("apkSaveBtn").disabled=true;
-  $("apkStoreMsg").textContent="Connection failed: "+e.message;
-  showToast("APK STORE CONNECTION FAILED","error");
- }
-}
-
-async function loadApkApps(connecting=false){
- if(!APK_STORE_TOKEN&&!connecting)return;
- try{
-  let d=await apkStoreRequest("/admin/apps");
-  apkApps=Array.isArray(d.apps)?d.apps:[];
-  renderApkApps();
-  if(!connecting)$("apkStoreMsg").textContent="APK list refreshed.";
-  return d;
- }catch(e){
-  $("apkStoreMsg").textContent="Could not load APKs: "+e.message;
-  throw e;
- }
-}
-
-function renderApkApps(){
- let body=$("apkRows");
- if(!apkApps.length){
-  body.innerHTML='<tr><td colspan="6">No apps added yet.</td></tr>';
-  return;
- }
-
- body.innerHTML=apkApps.map(a=>{
-  let pub=Number(a.is_published)===1||a.is_published===true;
-  return `<tr>
-   <td>${esc(a.app_name)}</td>
-   <td>${esc(a.version||"—")}</td>
-   <td><span class="tag ${pub?"active":"blocked"}">${pub?"PUBLISHED":"UNPUBLISHED"}</span></td>
-   <td><a href="${esc(a.download_url)}" target="_blank" rel="noopener noreferrer">Download</a></td>
-   <td>${a.video_url?`<a href="${esc(a.video_url)}" target="_blank" rel="noopener noreferrer">Tutorial</a>`:"—"}</td>
-   <td>
-    <button class="small-btn secondary" onclick="editApkApp(${Number(a.id)})">EDIT</button>
-    <button class="small-btn ${pub?"danger":"success"}" onclick="toggleApkPublish(${Number(a.id)})">${pub?"UNPUBLISH":"PUBLISH"}</button>
-    <button class="small-btn danger" onclick="deleteApkApp(${Number(a.id)})">DELETE</button>
-   </td>
-  </tr>`;
- }).join("");
-}
-
-function validHttps(v){
- try{return new URL(v).protocol==="https:"}
- catch(e){return false}
-}
-
-async function saveApkApp(){
- if(!apkStoreConnected)return;
-
- let name=$("apkName").value.trim(),
- download=$("apkDownloadUrl").value.trim(),
- video=$("apkVideoUrl").value.trim(),
- version=$("apkVersion").value.trim();
-
- if(!name){
-  $("apkStoreMsg").textContent="Enter app name.";
-  return;
- }
- if(!validHttps(download)){
-  $("apkStoreMsg").textContent="APK Download URL must be a valid HTTPS link.";
-  return;
- }
- if(video&&!validHttps(video)){
-  $("apkStoreMsg").textContent="Tutorial URL must be a valid HTTPS link.";
-  return;
- }
-
- let payload={app_name:name,download_url:download,video_url:video,version};
- let wasEditing=editingApkId;
-
- try{
-  if(wasEditing)
-   await apkStoreRequest("/admin/apps/"+wasEditing,"PUT",payload);
-  else
-   await apkStoreRequest("/admin/apps","POST",payload);
-
-  cancelApkEdit();
-  await loadApkApps();
-
-  $("apkStoreMsg").textContent=wasEditing?"App updated successfully.":"New app added successfully.";
-  showToast(wasEditing?"APP UPDATED":"APP ADDED");
- }catch(e){
-  $("apkStoreMsg").textContent="Save failed: "+e.message;
-  showToast("APK SAVE FAILED","error");
- }
-}
-
-function editApkApp(id){
- let a=apkApps.find(x=>Number(x.id)===Number(id));
- if(!a)return;
-
- editingApkId=Number(id);
- $("apkName").value=a.app_name||"";
- $("apkDownloadUrl").value=a.download_url||"";
- $("apkVideoUrl").value=a.video_url||"";
- $("apkVersion").value=a.version||"";
- $("apkFormHeading").textContent="Edit App #"+id;
- $("apkSaveBtn").textContent="UPDATE APP";
- $("apkCancelBtn").style.display="inline-block";
- $("apkName").scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-function cancelApkEdit(){
- editingApkId=null;
- $("apkName").value=$("apkDownloadUrl").value=$("apkVideoUrl").value=$("apkVersion").value="";
- $("apkFormHeading").textContent="Add New App";
- $("apkSaveBtn").textContent="ADD APP";
- $("apkCancelBtn").style.display="none";
-}
-
-async function toggleApkPublish(id){
- let a=apkApps.find(x=>Number(x.id)===Number(id));
- if(!a)return;
-
- let pub=Number(a.is_published)===1||a.is_published===true;
-
- try{
-  await apkStoreRequest("/admin/apps/"+id,"PUT",{is_published:pub?0:1});
-  await loadApkApps();
-  showToast(pub?"APP UNPUBLISHED":"APP PUBLISHED");
- }catch(e){
-  $("apkStoreMsg").textContent="Status update failed: "+e.message;
- }
-}
-
-async function deleteApkApp(id){
- let a=apkApps.find(x=>Number(x.id)===Number(id));
- if(!a||!confirm("Delete "+a.app_name+" permanently?"))return;
-
- try{
-  await apkStoreRequest("/admin/apps/"+id,"DELETE");
-  if(editingApkId===Number(id))cancelApkEdit();
-  await loadApkApps();
-  showToast("APP DELETED");
- }catch(e){
-  $("apkStoreMsg").textContent="Delete failed: "+e.message;
- }
-}
-
-function disconnectApkStore(){
- APK_STORE_TOKEN="";
- apkApps=[];
- apkStoreConnected=false;
- editingApkId=null;
- $("apkStoreToken").value="";
- cancelApkEdit();
- $("apkRefresh").disabled=$("apkSaveBtn").disabled=true;
- $("apkRows").innerHTML='<tr><td colspan="6">Connect APK Store to load apps.</td></tr>';
- $("apkStoreMsg").textContent="APK Store not connected.";
-}
-
-/* LOGOUT AND SESSION RESTORE */
-
-function logout(m){
- TOKEN=ROTATION_TOKEN=LINK_MANAGER_TOKEN="";
- keys=[];
- rotationConnected=linkManagerConnected=false;
-
- sessionStorage.removeItem(SESSION_KEY);
- sessionStorage.removeItem(ROTATION_SESSION_KEY);
- sessionStorage.removeItem(LINK_MANAGER_SESSION_KEY);
-
- $("token").value=$("rotationToken").value=$("linkManagerToken").value=$("search").value="";
-
- disconnectApkStore();
-
- $("generated").style.display="none";
- $("newKey").textContent="";
-
- $("keyRows").innerHTML='<tr><td colspan="7">Connect to load keys.</td></tr>';
-
- [
-  "rotationRefresh",
-  "rotationToggle",
-  "addRotationBtn",
-  "deviceRefresh",
-  "deviceSelect",
-  "deviceReset",
-  "linkManagerRefresh",
-  "saveManagedLinksBtn"
- ].forEach(id=>$(id).disabled=true);
-
- $("linkManagerMsg").textContent="Link Manager not connected.";
- $("rotationMsg").textContent="Link server not connected.";
-
- showLogin(m||"Enter your admin credentials to continue.");
-}
-
-async function restoreSession(){
- let t=sessionStorage.getItem(SESSION_KEY);
-
- if(!t){
-  showLogin();
-  return;
- }
-
- TOKEN=t;
- showDashboard();
-
- try{
-  await request("/api/admin/keys");
-  await loadKeys();
-
-  let rt=sessionStorage.getItem(ROTATION_SESSION_KEY);
-  if(rt){
-   ROTATION_TOKEN=rt;
-   $("rotationToken").value=rt;
-   await connectRotation(false);
-  }
-
-  let lt=sessionStorage.getItem(LINK_MANAGER_SESSION_KEY);
-  if(lt){
-   LINK_MANAGER_TOKEN=lt;
-   $("linkManagerToken").value=lt;
-   await connectLinkManager(false);
-  }
- }catch(e){
-  $("tableMsg").textContent="Session restore failed: "+e.message;
-  if(/401|403|unauthorized|invalid token/i.test(e.message))
-   logout("Session expired. Please login again.");
- }
-}
-
-document.addEventListener("DOMContentLoaded",restoreSession);
-</script>
-</body>
-</html>
+LINK
