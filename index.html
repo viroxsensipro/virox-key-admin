@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>VIROX SENSI PRO — Admin Panel</title>
+<style>
+:root{color-scheme:dark;--bg:#080D19;--panel:#101A2D;--panel2:#14213A;--line:#223451;--text:#F3F7FF;--muted:#91A3C2;--cyan:#46C8FF;--blue:#287BFF;--green:#22C58B;--red:#FF5368;--yellow:#F4B942}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#172d50 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Arial,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;color:#06101d;background:linear-gradient(135deg,var(--cyan),#6f8dff);font-weight:800}button.secondary{background:#1a2940;color:var(--text);border:1px solid var(--line)}button.danger{background:#4b1d2b;color:#ffdce2;border:1px solid #793047}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1240px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#36d8ff,#526cff);display:grid;place-items:center;color:#07101d;font-weight:1000;font-size:20px;box-shadow:0 8px 28px #2b9dff33}.brand h1{font-size:18px;margin:0;letter-spacing:.8px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:linear-gradient(180deg,#121e31,#0d1727);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 12px 34px #0002}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:15px}.stat .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.stat .v{font-size:25px;font-weight:900;margin-top:5px;overflow-wrap:anywhere}.stat .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select,input{background:#091326;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 11px;min-width:0}.field input:focus,input:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #1e2b40;vertical-align:middle}th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9fb2cf;background:#0b1422;position:sticky;top:0}td{font-size:12px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#1c2b42;color:#b8c9e4}.pill.ok{background:#10382e;color:#70f0c1}.pill.bad{background:#421e2a;color:#ff9bac}.pill.warn{background:#43351b;color:#ffdc8a}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:11px;border-radius:7px}.notice{padding:10px 12px;border-radius:10px;background:#0a1d2c;border:1px solid #21465b;color:#a9eaff;margin:10px 0;font-size:12px}.error{background:#2a111b;border-color:#6c263a;color:#ffb5c1}.hidden{display:none!important}.login-shell{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:24px 0}
+.login{width:min(100%,440px);margin:0 auto;background:linear-gradient(160deg,#14213A,#101A2D 58%,#0D1729);border:1px solid #223451;border-radius:18px;padding:28px 25px;box-shadow:0 18px 60px #0007,0 0 28px #287bff12;text-align:center}
+.login-mark{width:76px;height:76px;border-radius:50%;margin:0 auto 15px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#46C8FF,#287BFF 58%,#172c5a);border:2px solid #46C8FF;box-shadow:0 0 0 6px #287bff16,0 0 28px #287bff44;color:#fff;font-size:29px;font-weight:900;letter-spacing:-2px}
+.login-brand{font-size:21px;font-weight:900;letter-spacing:1.1px;margin:0;color:#F3F7FF}.login-brand span{color:#46C8FF}
+.login-subtitle{font-size:11px;letter-spacing:1.8px;color:#91A3C2;margin:5px 0 23px}
+.login h2{font-size:15px;text-align:left;margin:0 0 7px;color:#F3F7FF}.login p{color:var(--muted);font-size:12px;text-align:left;margin:0 0 17px}
+.login .field{text-align:left}.login .field label{color:#91A3C2;letter-spacing:.7px}.login .field input{width:100%;padding:14px;background:#091326;border:1px solid #223451;border-radius:9px;color:#F3F7FF}.login .field input:focus{outline:0;border-color:#287BFF;box-shadow:0 0 0 3px #287bff22}
+.login-button{width:100%;margin-top:16px;padding:13px;border-radius:9px;background:linear-gradient(110deg,#287BFF,#46C8FF);color:#fff;font-size:13px;letter-spacing:1px;box-shadow:0 7px 22px #287bff33}
+.login-foot{margin-top:15px!important;text-align:center!important;font-size:10px!important;color:#7185A7!important}
+.login-error{margin-top:12px;text-align:left;color:#FF9CAB;font-size:12px;overflow-wrap:anywhere}
+.login .login-row{margin-top:0}
+.footer{text-align:center;color:#61728d;font-size:11px;padding:18px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:13px}.panel{padding:14px}.top{align-items:flex-start}.brand h1{font-size:15px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.stat .v{font-size:20px}.top{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">V</div><div><h1>VIROX SENSI PRO</h1><p>SECURE ADMIN CONTROL CENTER</p></div></div>
+    <div class="top-actions"><button class="secondary" id="refreshBtn" onclick="refreshAll()">↻ Refresh</button><button class="danger hidden" id="logoutBtn" onclick="logout()">Logout</button></div>
+  </div>
+
+  <div class="login-shell" id="loginShell">
+    <section class="login" id="loginPanel">
+      <div class="login-mark">V</div>
+      <h1 class="login-brand">VIROX <span>SENSI PRO</span></h1>
+      <div class="login-subtitle">SECURE ADMIN CONTROL PANEL</div>
+      <h2>Admin Authentication</h2>
+      <p>Connect to your VIROX backend using your Admin Token.</p>
+      <div class="field">
+        <label>ADMIN ACCESS TOKEN</label>
+        <input id="tokenInput" type="password" placeholder="Enter Admin Token" autocomplete="current-password">
+      </div>
+      <button class="login-button" onclick="login()">CONNECT DASHBOARD</button>
+      <div id="loginMsg" class="login-error"></div>
+      <p class="login-foot">Protected Admin Access • VIROX SENSI PRO</p>
+    </section>
+  </div>
+
+  <main id="app" class="hidden">
+    <!-- KEY STATUS IS INTENTIONALLY AT THE TOP -->
+    <section class="panel">
+      <div class="section-head"><div><h2>Dashboard Overview</h2><div class="sub">Key status and system summary</div></div><span class="pill" id="backendStatus">Checking backend…</span></div>
+      <div class="grid">
+        <div class="stat"><div class="k">Total Keys</div><div class="v" id="totalKeys">—</div><div class="hint">All generated keys</div></div>
+        <div class="stat"><div class="k">Active Keys</div><div class="v" id="activeKeys">—</div><div class="hint">Currently valid keys</div></div>
+        <div class="stat"><div class="k">Used Keys</div><div class="v" id="usedKeys">—</div><div class="hint">Keys already used</div></div>
+        <div class="stat"><div class="k">Blocked Keys</div><div class="v" id="blockedKeys">—</div><div class="hint">Blocked / disabled</div></div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="stat"><div class="k">Verification Links</div><div class="v" id="totalVerifications">—</div><div class="hint">Created verification links</div></div>
+        <div class="stat"><div class="k">Pending VPLinks</div><div class="v" id="pendingLinks">—</div><div class="hint">Awaiting rotation sync</div></div>
+        <div class="stat"><div class="k">Available Rotation</div><div class="v" id="availableLinks">—</div><div class="hint">Unassigned active VPLinks</div></div>
+        <div class="stat"><div class="k">Rotation Status</div><div class="v" id="rotationStatus">—</div><div class="hint">Link rotation worker</div></div>
+      </div>
+      <div id="dashboardMsg" class="sub" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Key Management</h2><div class="sub">Generate and manage access keys</div></div><button class="secondary" onclick="loadKeys()">↻ Load Keys</button></div>
+      <div class="row">
+        <div class="field"><label>KEY DURATION (MINUTES)</label><input id="keyDuration" type="number" min="1" value="180"></div>
+        <div class="field"><label>DEVICE ID (OPTIONAL)</label><input id="keyDevice" placeholder="Device ID"></div>
+        <button onclick="generateKey()">Generate New Key</button>
+      </div>
+      <div id="generatedKey" class="notice hidden"></div>
+      <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Key</th><th>Status</th><th>Created</th><th>Expires</th><th>Device</th><th>Action</th></tr></thead><tbody id="keysBody"><tr><td colspan="6" class="muted">Login and load keys.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Verification Link Management</h2><div class="sub">Create, inspect and synchronize one-time VPLinks</div></div><button class="secondary" onclick="loadVerifications()">↻ Refresh List</button></div>
+      <div class="row"><div class="field"><label>LINK VALIDITY (HOURS)</label><input id="linkValidity" type="number" min="1" value="12"></div><button onclick="createVerification()">Create Verification Link</button><button class="secondary" onclick="syncAll()">Sync Pending VPLinks</button></div>
+      <div id="verificationMsg" class="sub" style="margin:10px 0"></div>
+      <div class="table-wrap"><table><thead><tr><th>Status</th><th>Created</th><th>Used At</th><th>Expires</th><th>Verification URL</th><th>VPLink / Rotation</th><th>Action</th></tr></thead><tbody id="verificationBody"><tr><td colspan="7" class="muted">No data loaded.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Link Rotation Management</h2><div class="sub">Manage VPLinks assigned by the Key Backend workflow</div></div><button class="secondary" onclick="loadRotation()">↻ Refresh Rotation</button></div>
+      <div class="row" style="margin-bottom:12px"><span class="pill" id="rotationEnabled">Rotation status: —</span><span class="pill" id="rotationCount">Links: —</span><button class="secondary" onclick="toggleRotation()">Toggle Rotation</button></div>
+      <div class="row"><div class="field"><label>ADD VPLink URL</label><input id="newRotationUrl" placeholder="https://vplink.in/…"></div><button onclick="addRotationLink()">Add VPLink</button></div>
+      <div id="rotationMsg" class="sub" style="margin:10px 0"></div>
+      <div class="table-wrap"><table><thead><tr><th>VPLink</th><th>Status</th><th>Assigned Device</th><th>Assigned At</th><th>Action</th></tr></thead><tbody id="rotationBody"><tr><td colspan="5" class="muted">No data loaded.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <div class="footer">VIROX SENSI PRO • Admin Control Center</div>
+</div>
+<script>
+const BASE="https://virox-key-backend.ayashsirimusic09.workers.dev";
+const ROTATION_BASE="https://virox-link-rotation.ayashsirimusic09.workers.dev";
+let ADMIN_TOKEN="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=v=>{if(!v)return "—";let d=typeof v==="number"?(v<1e12?new Date(v*1000):new Date(v)):new Date(v);return isNaN(d)?"—":d.toLocaleString()};
+const pick=(o,keys,def=0)=>{for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null)return o[k];return def};
+async function api(base,path,method="GET",body=null){const opt={method,headers:{"Authorization":"Bearer "+ADMIN_TOKEN,"Content-Type":"application/json"}};if(body!==null)opt.body=JSON.stringify(body);const r=await fetch(base+path,opt);let data={};try{data=await r.json()}catch{}if(!r.ok||data.success===false)throw new Error(data.error||data.message||("HTTP "+r.status));return data}
+function setMsg(id,msg,error=false){$(id).textContent=msg||"";$(id).className=error?"notice error":"sub"}
+async function login(){const t=$("tokenInput").value.trim();if(!t){$("loginMsg").textContent="Admin Token enter karein.";return}ADMIN_TOKEN=t;try{await api(BASE,"/api/admin/keys");sessionStorage.setItem("virox_admin_token",t);showApp();await refreshAll()}catch(e){ADMIN_TOKEN="";$("loginMsg").textContent="Login failed: "+e.message}}
+function showApp(){$("loginShell").classList.add("hidden");$("app").classList.remove("hidden");$("logoutBtn").classList.remove("hidden")}
+function logout(){ADMIN_TOKEN="";sessionStorage.removeItem("virox_admin_token");$("app").classList.add("hidden");$("loginShell").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("tokenInput").value=""}
+async function refreshAll(){if(!ADMIN_TOKEN)return;await Promise.allSettled([loadOverview(),loadKeys(),loadVerifications(),loadRotation()])}
+async function loadOverview(){try{const d=await api(BASE,"/api/admin/keys");const arr=Array.isArray(d)?d:(d.keys||d.data||[]);const total=arr.length;const used=arr.filter(k=>!!k.used).length;const blocked=arr.filter(k=>!!k.blocked).length;const expired=arr.filter(k=>!k.used&&!k.blocked&&Number(k.expires_at||0)*1000<Date.now()).length;const active=Math.max(0,total-used-blocked-expired);$("totalKeys").textContent=total;$("activeKeys").textContent=active;$("usedKeys").textContent=used;$("blockedKeys").textContent=blocked;$("backendStatus").textContent="KEY BACKEND ONLINE";$("backendStatus").className="pill ok";$("dashboardMsg").textContent="Last refreshed: "+new Date().toLocaleTimeString()}catch(e){$("backendStatus").textContent="BACKEND ERROR";$("backendStatus").className="pill bad";$("dashboardMsg").textContent=e.message}}
+async function loadKeys(){try{const d=await api(BASE,"/api/admin/keys");const arr=Array.isArray(d)?d:(d.keys||d.data||[]);$("keysBody").innerHTML=arr.length?arr.map(k=>{const key=pick(k,["key","code","access_key"],"");const status=k.blocked?"BLOCKED":k.used?"USED":(Number(k.expires_at||0)*1000<Date.now()?"EXPIRED":"ACTIVE");return `<tr><td class="mono">${esc(key)}</td><td><span class="pill ${status==="ACTIVE"?"ok":status==="BLOCKED"||status==="EXPIRED"?"bad":"warn"}">${status}</span></td><td>${esc(date(k.created_at))}</td><td>${esc(date(k.expires_at))}</td><td class="mono">${esc(k.device_id||"—")}</td><td><div class="actions"><button class="secondary" onclick="copyText('${esc(key)}')">Copy</button><button class="danger" onclick="blockKey('${esc(key)}',${!k.blocked})">${k.blocked?"Unblock":"Block"}</button></div></td></tr>`}).join(""):'<tr><td colspan="6" class="muted">No keys found.</td></tr>'}catch(e){$("keysBody").innerHTML=`<tr><td colspan="6" class="muted">${esc(e.message)}</td></tr>`}}
+async function generateKey(){try{const duration=Math.max(1,Number($("keyDuration").value)||180);const device_id=$("keyDevice").value.trim();const d=await api(BASE,"/api/admin/generate","POST",{duration,minutes:duration,device_id:device_id||undefined});const key=pick(d,["key","generated_key","access_key"],"");$("generatedKey").classList.remove("hidden");$("generatedKey").innerHTML=`<b>Generated Key:</b> <span class="mono">${esc(key||"Key created — refresh key list")}</span> <button class="secondary" onclick="copyText('${esc(key)}')">Copy</button>`;await loadOverview();await loadKeys()}catch(e){setMsg("dashboardMsg","Key generation failed: "+e.message,true)}}
+async function blockKey(key,blocked){try{await api(BASE,"/api/admin/block","POST",{key,blocked});await loadKeys();await loadOverview()}catch(e){alert("Action failed: "+e.message)}}
+async function loadVerifications(){try{const d=await api(BASE,"/api/admin/verification-links");const arr=Array.isArray(d)?d:(d.links||d.verification_links||d.data||[]);$("totalVerifications").textContent=arr.length;$("pendingLinks").textContent=arr.filter(x=>!x.rotation_synced&&!x.rotation_deactivated).length;$("verificationBody").innerHTML=arr.length?arr.map(v=>{const status=v.used_at?"USED":(Number(v.expires_at||0)*1000<Date.now()?"EXPIRED":"ACTIVE");const original=v.verification_url||v.url||((v.token)?"https://viroxsensipro.github.io/virox-key-server/?token="+encodeURIComponent(v.token):"");const short=v.short_url||v.vplink_url||v.shortened_url||v.vplink||"";const rot=v.rotation_deactivated?"DEACTIVATED":v.rotation_synced?"SYNCED":"PENDING";return `<tr><td><span class="pill ${status==="ACTIVE"?"ok":status==="USED"?"warn":"bad"}">${status}</span></td><td>${esc(date(v.created_at))}</td><td>${esc(date(v.used_at))}</td><td>${esc(date(v.expires_at))}</td><td class="mono">${original?`<a style="color:#65dfff" href="${esc(original)}" target="_blank">Open URL</a> <button class="secondary" onclick="copyText('${esc(original)}')">Copy</button>`:"—"}</td><td class="mono">${short?`${esc(short)}<br><span class="pill ${rot==="SYNCED"?"ok":rot==="DEACTIVATED"?"warn":"bad"}">${rot}</span>`:`<span class="pill bad">NO VPLINK</span>`}<div class="muted">${esc(v.rotation_error||v.deactivation_error||"")}</div></td><td><div class="actions"><button class="secondary" onclick="copyText('${esc(short)}')" ${short?"":"disabled"}>Copy VP</button><button onclick="syncOne('${esc(v.id||"")}')">Sync</button></div></td></tr>`}).join(""):'<tr><td colspan="7" class="muted">No verification links found.</td></tr>'}catch(e){$("verificationBody").innerHTML=`<tr><td colspan="7" class="muted">${esc(e.message)}</td></tr>`}}
+async function createVerification(){try{const hours=Math.max(1,Number($("linkValidity").value)||12);const d=await api(BASE,"/api/admin/verification-links/create","POST",{validity_hours:hours,hours});setMsg("verificationMsg","Verification link created. VPLink: "+(d.short_url||d.vplink_url||d.shortened_url||"Check the list below."));await loadVerifications();await loadRotation()}catch(e){setMsg("verificationMsg","Create failed: "+e.message,true)}}
+async function syncOne(id){if(!id){setMsg("verificationMsg","This row has no ID; bulk sync can still process pending links.",true);return}try{await api(BASE,"/api/admin/verification-links/sync","POST",{id});setMsg("verificationMsg","Sync request completed.");await loadVerifications();await loadRotation()}catch(e){setMsg("verificationMsg","Sync failed: "+e.message,true)}}
+async function syncAll(){try{const d=await api(BASE,"/api/admin/verification-links/sync","POST",{});setMsg("verificationMsg","Sync completed. "+(d.message||""));await loadVerifications();await loadRotation()}catch(e){setMsg("verificationMsg","Bulk sync failed: "+e.message,true)}}
+async function loadRotation(){try{const d=await api(ROTATION_BASE,"/api/admin/overview");const o=d.overview||d;const links=await api(ROTATION_BASE,"/api/admin/links");const arr=Array.isArray(links)?links:(links.links||links.data||[]);const enabled=pick(o,["enabled","rotation_enabled"],true);$("rotationStatus").textContent=enabled?"ON":"OFF";$("availableLinks").textContent=pick(o,["available_links","available","availableLinks"],arr.filter(x=>x.active&&!x.assigned_device_id).length);$("rotationEnabled").textContent="Rotation: "+(enabled?"ENABLED":"DISABLED");$("rotationEnabled").className="pill "+(enabled?"ok":"bad");$("rotationCount").textContent="Total links: "+pick(o,["total_links","total","totalLinks"],arr.length);$("rotationBody").innerHTML=arr.length?arr.map(x=>{const url=x.url||x.short_url||"";const active=x.active!==false&&x.enabled!==false;return `<tr><td class="mono">${esc(url)}</td><td><span class="pill ${active?"ok":"bad"}">${active?"ACTIVE":"INACTIVE"}</span></td><td class="mono">${esc(x.assigned_device_id||"—")}</td><td>${esc(date(x.assigned_at))}</td><td><div class="actions"><button class="secondary" onclick="copyText('${esc(url)}')">Copy</button><button class="danger" onclick="deactivateRotation('${esc(url)}')" ${!active||x.assigned_device_id?"disabled":""}>Deactivate</button></div></td></tr>`}).join(""):'<tr><td colspan="5" class="muted">No VPLinks in rotation pool.</td></tr>'}catch(e){$("rotationStatus").textContent="ERROR";$("rotationEnabled").textContent="Rotation worker unavailable";$("rotationBody").innerHTML=`<tr><td colspan="5" class="muted">${esc(e.message)}</td></tr>`}}
+async function toggleRotation(){try{await api(ROTATION_BASE,"/api/admin/toggle","POST",{});await loadRotation()}catch(e){setMsg("rotationMsg","Toggle failed: "+e.message,true)}}
+async function addRotationLink(){const url=$("newRotationUrl").value.trim();if(!/^https:\/\/vplink\.in\//i.test(url)){setMsg("rotationMsg","Valid https://vplink.in/ URL enter karein.",true);return}try{await api(ROTATION_BASE,"/api/admin/links/add","POST",{url});$("newRotationUrl").value="";setMsg("rotationMsg","VPLink added.");await loadRotation()}catch(e){setMsg("rotationMsg","Add failed: "+e.message,true)}}
+async function deactivateRotation(url){if(!confirm("Is VPLink ko deactivate karna hai?"))return;try{await api(ROTATION_BASE,"/api/admin/links/deactivate","POST",{url});await loadRotation()}catch(e){alert("Deactivate failed: "+e.message)}}
+async function copyText(v){if(!v)return;try{await navigator.clipboard.writeText(v);alert("Copied")}catch{prompt("Copy this value:",v)}}
+(function init(){const t=sessionStorage.getItem("virox_admin_token");if(t){ADMIN_TOKEN=t;api(BASE,"/api/admin/keys").then(()=>{showApp();refreshAll()}).catch(()=>{ADMIN_TOKEN="";sessionStorage.removeItem("virox_admin_token")})}})();
+</script>
+</body>
+</html>
